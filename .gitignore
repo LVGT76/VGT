@@ -1,0 +1,21 @@
+# NUNCA enviar para o GitHub: chaves privadas, bases de dados e cópias
+keys/
+*.pem
+*.key
+*.db
+*.db-journal
+*.sqlite*
+*.zip
+redefinir-palavra-passe.txt
+# ficheiros gerados
+__pycache__/
+*.pyc
+.pytest_cache/
+.hypothesis/
+.ruff_cache/
+.coverage
+.venv/
+.venv-build/
+build/
+build-tmp/
+dist/

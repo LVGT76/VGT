@@ -1,0 +1,24 @@
+COMO OBTER O PROGRAMA PARA WINDOWS E MAC (VGT)
+
+O que é: o VGT abre numa janela própria (como uma aplicação normal), sem janela preta e sem browser.
+Se a janela não puder abrir, abre no browser. Dados e cópias ficam na pasta do utilizador.
+
+MAIS FÁCIL (sem instalar nada no seu computador): GitHub Actions
+ 1. Crie uma conta gratuita em github.com e um repositório privado; envie a pasta do projecto.
+ 2. Separador "Actions" > "instaladores" > "Run workflow".
+ 3. Quando terminar (10 a 20 min), descarregue os ficheiros: VGT-Instalador.exe (Windows) e .dmg (Mac).
+
+OU construir à mão:
+ - Windows:  packaging\build-windows.bat   (gera dist\VGT\VGT.exe; para o instalador, compile packaging\instalador.iss com o Inno Setup)
+ - Mac:      sh packaging/build-mac.sh      (gera dist/VGT.app)
+
+AVISOS HONESTOS
+ - Testado: o executável (PyInstaller) foi compilado e arrancado em Linux, e instalou, facturou, gerou PDF, SAF-T e
+   validou o XSD a partir dele. Também compila em modo pasta (usado no Mac). NÃO testado: Windows, Mac, a janela
+   própria (pywebview), o instalador Inno Setup e o workflow do GitHub. O executável tem cerca de 127 MB.
+ - Na janela própria, os botões «Descarregar» dependem de uma opção do pywebview (activada); se não gravarem,
+   abra com --browser e diga-me.
+ - Mac: sem conta Apple Developer (99 USD/ano) para assinar, o Mac mostra "programa de developer não identificado":
+   abrir com botão direito > Abrir. Windows: o SmartScreen pode avisar enquanto o instalador não tiver certificado de assinatura.
+ - Versão de 32 bit: pode falhar (bibliotecas sem versão de 32 bit).
+ - Antes de vender: certificação da AGT.

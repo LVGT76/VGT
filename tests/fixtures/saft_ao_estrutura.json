@@ -1,0 +1,169 @@
+{
+ "_nota": "Ordem dos elementos de um ficheiro SAF-T (AO) 1.01_01 real, produzido por um programa certificado. Só a estrutura: não contém dados de nenhuma empresa. Não substitui o XSD oficial.",
+ "namespace": "urn:OECD:StandardAuditFile-Tax:AO_1.01_01",
+ "children": {
+  "/AuditFile": [
+   "Header",
+   "MasterFiles",
+   "SourceDocuments"
+  ],
+  "/AuditFile/Header": [
+   "AuditFileVersion",
+   "CompanyID",
+   "TaxRegistrationNumber",
+   "TaxAccountingBasis",
+   "CompanyName",
+   "CompanyAddress",
+   "FiscalYear",
+   "StartDate",
+   "EndDate",
+   "CurrencyCode",
+   "DateCreated",
+   "TaxEntity",
+   "ProductCompanyTaxID",
+   "SoftwareValidationNumber",
+   "ProductID",
+   "ProductVersion",
+   "Telephone"
+  ],
+  "/AuditFile/Header/CompanyAddress": [
+   "BuildingNumber",
+   "StreetName",
+   "AddressDetail",
+   "City",
+   "PostalCode",
+   "Province",
+   "Country"
+  ],
+  "/AuditFile/MasterFiles": [
+   "Customer",
+   "Product",
+   "TaxTable"
+  ],
+  "/AuditFile/MasterFiles/Customer": [
+   "CustomerID",
+   "AccountID",
+   "CustomerTaxID",
+   "CompanyName",
+   "Contact",
+   "BillingAddress",
+   "ShipToAddress",
+   "Telephone",
+   "Fax",
+   "Email",
+   "Website",
+   "SelfBillingIndicator"
+  ],
+  "/AuditFile/MasterFiles/Customer/BillingAddress": [
+   "StreetName",
+   "AddressDetail",
+   "City",
+   "PostalCode",
+   "Country"
+  ],
+  "/AuditFile/MasterFiles/Customer/ShipToAddress": [
+   "StreetName",
+   "AddressDetail",
+   "City",
+   "PostalCode",
+   "Province",
+   "Country"
+  ],
+  "/AuditFile/MasterFiles/Product": [
+   "ProductType",
+   "ProductCode",
+   "ProductGroup",
+   "ProductDescription",
+   "ProductNumberCode"
+  ],
+  "/AuditFile/MasterFiles/TaxTable": [
+   "TaxTableEntry"
+  ],
+  "/AuditFile/MasterFiles/TaxTable/TaxTableEntry": [
+   "TaxType",
+   "TaxCountryRegion",
+   "TaxCode",
+   "Description",
+   "TaxExpirationDate",
+   "TaxPercentage"
+  ],
+  "/AuditFile/SourceDocuments": [
+   "SalesInvoices",
+   "WorkingDocuments"
+  ],
+  "/AuditFile/SourceDocuments/SalesInvoices": [
+   "NumberOfEntries",
+   "TotalDebit",
+   "TotalCredit",
+   "Invoice"
+  ],
+  "/AuditFile/SourceDocuments/SalesInvoices/Invoice": [
+   "InvoiceNo",
+   "DocumentStatus",
+   "Hash",
+   "HashControl",
+   "Period",
+   "InvoiceDate",
+   "InvoiceType",
+   "SpecialRegimes",
+   "SourceID",
+   "SystemEntryDate",
+   "CustomerID",
+   "MovementEndTime",
+   "MovementStartTime",
+   "Line",
+   "DocumentTotals"
+  ],
+  "/AuditFile/SourceDocuments/SalesInvoices/Invoice/DocumentStatus": [
+   "InvoiceStatus",
+   "InvoiceStatusDate",
+   "SourceID",
+   "SourceBilling"
+  ],
+  "/AuditFile/SourceDocuments/SalesInvoices/Invoice/SpecialRegimes": [
+   "SelfBillingIndicator",
+   "CashVATSchemeIndicator",
+   "ThirdPartiesBillingIndicator"
+  ],
+  "/AuditFile/SourceDocuments/SalesInvoices/Invoice/Line": [
+   "LineNumber",
+   "ProductCode",
+   "ProductDescription",
+   "Quantity",
+   "UnitOfMeasure",
+   "UnitPrice",
+   "TaxPointDate",
+   "Description",
+   "ProductSerialNumber",
+   "CreditAmount",
+   "Tax",
+   "TaxExemptionReason",
+   "TaxExemptionCode",
+   "SettlementAmount"
+  ],
+  "/AuditFile/SourceDocuments/SalesInvoices/Invoice/Line/ProductSerialNumber": [
+   "SerialNumber"
+  ],
+  "/AuditFile/SourceDocuments/SalesInvoices/Invoice/Line/Tax": [
+   "TaxType",
+   "TaxCountryRegion",
+   "TaxCode",
+   "TaxPercentage"
+  ],
+  "/AuditFile/SourceDocuments/SalesInvoices/Invoice/DocumentTotals": [
+   "TaxPayable",
+   "NetTotal",
+   "GrossTotal",
+   "Settlement"
+  ],
+  "/AuditFile/SourceDocuments/SalesInvoices/Invoice/DocumentTotals/Settlement": [
+   "SettlementDate",
+   "PaymentTerms"
+  ],
+  "/AuditFile/SourceDocuments/WorkingDocuments": [
+   "NumberOfEntries",
+   "TotalDebit",
+   "TotalCredit"
+  ]
+ }
+}

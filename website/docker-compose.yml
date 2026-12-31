@@ -1,0 +1,43 @@
+# Um servidor por cliente: aplicação + PostgreSQL + HTTPS automático (Caddy).
+# Uso:  cp env.exemplo .env   (preencher)   e depois   docker compose up -d --build
+name: facturacao
+services:
+  db:
+    image: postgres:16
+    restart: unless-stopped
+    environment:
+      POSTGRES_DB: facturacao
+      POSTGRES_USER: facturacao
+      POSTGRES_PASSWORD: ${POSTGRES_PASSWORD:?defina POSTGRES_PASSWORD no .env}
+    volumes: [dbdata:/var/lib/postgresql/data]
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U facturacao"]
+      interval: 10s
+      retries: 10
+  app:
+    build: ..
+    restart: unless-stopped
+    depends_on: { db: { condition: service_healthy } }
+    environment:
+      DATABASE_URL: postgresql+psycopg2://facturacao:${POSTGRES_PASSWORD}@db:5432/facturacao
+      FACT_KEY_PASSPHRASE: ${FACT_KEY_PASSPHRASE:?defina FACT_KEY_PASSPHRASE no .env (e guarde-a em local seguro)}
+      FACT_KEYS_DIR: /dados/keys
+      SOFTWARE_VALIDATION_NUMBER: ${SOFTWARE_VALIDATION_NUMBER:-}
+      AGT_AUTO_SECONDS: ${AGT_AUTO_SECONDS:-60}
+      ENFORCE_AGT_BLOCK: ${ENFORCE_AGT_BLOCK:-0}
+      AGT_BASE_URL: ${AGT_BASE_URL:-}
+      AGT_AUTH_TOKEN: ${AGT_AUTH_TOKEN:-}
+      SMTP_HOST: ${SMTP_HOST:-}
+      SMTP_PORT: ${SMTP_PORT:-587}
+      SMTP_USER: ${SMTP_USER:-}
+      SMTP_PASS: ${SMTP_PASS:-}
+      SMTP_FROM: ${SMTP_FROM:-}
+    volumes: [keys:/dados]
+  caddy:
+    image: caddy:2
+    restart: unless-stopped
+    depends_on: [app]
+    ports: ["80:80", "443:443"]
+    environment: { DOMINIO: "${DOMINIO:?defina DOMINIO no .env}" }
+    volumes: [./Caddyfile:/etc/caddy/Caddyfile:ro, caddydata:/data]
+volumes: { dbdata: {}, keys: {}, caddydata: {} }

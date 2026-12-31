@@ -1,0 +1,1240 @@
+<!doctype html>
+<html lang="pt">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>VGT · Facturação electrónica</title>
+<link rel="icon" type="image/png" href="/assets/favicon.png">
+<style>
+:root{color-scheme:dark;--bg:#05070d;--card:#0c111d;--ink:#e8edf8;--mut:#93a0bb;--line:#1a2b40;--brand:#0f86d6;--brandd:#0d6fb5;--side:#070a13;--bad:#e0786d;--ok:#14b88a;--amber:#e3b341;--warnbg:#3a1f1c}
+*{box-sizing:border-box}body{margin:0;font:15px/1.45 system-ui,Segoe UI,Arial,sans-serif;background:var(--bg);color:var(--ink)}
+header{flex-wrap:wrap;background:#05070d;border-bottom:2px solid transparent;border-image:linear-gradient(90deg,#0f86d6,#14b88a) 1;color:#fff;padding:8px 16px;display:flex;justify-content:space-between;gap:12px;align-items:center}
+header small{display:block;opacity:.85}.hr{display:flex;gap:10px;align-items:center}
+header button{color:#fff;border-color:rgba(255,255,255,.6)}button.ghost{border-color:transparent}
+.shell{min-height:calc(100vh - 150px)}
+#nav{background:linear-gradient(90deg,#06182b,#0a2a4a 55%,#0b3a66);display:flex;gap:2px;padding:0 10px;flex-wrap:wrap;position:sticky;top:0;z-index:20;box-shadow:0 2px 12px rgba(0,0,0,.5)}
+#nav:empty{display:none}
+#nav .it,#nav .dd>button{border:0;border-radius:0;background:transparent;color:#d3e8f7;padding:12px 14px;font-weight:500}
+#nav .it:hover,#nav .dd:hover>button,#nav .dd.open>button{background:rgba(0,0,0,.28);color:#fff}
+#nav .it.on,#nav .dd.on>button{background:#05070d;color:#fff;box-shadow:inset 0 -3px 0 #25a2ee}
+.dd{position:relative}.dd>button::after{content:" ▾";font-size:11px;opacity:.8}
+.menu{display:none;position:absolute;left:0;top:100%;min-width:230px;background:#0c111d;border:1px solid #1c3552;border-top:2px solid var(--brand);box-shadow:0 10px 30px rgba(0,0,0,.6);padding:4px 0;z-index:30}
+.dd:hover .menu,.dd.open .menu{display:block}.dd.r .menu{left:auto;right:0}
+.menu button{display:block;width:100%;text-align:left;border:0;border-radius:0;color:#cfd7ea;padding:9px 16px;background:transparent}
+.menu button:hover{background:#0e2744;color:#fff}.menu button.on{background:var(--brandd);color:#fff}
+.menu hr{border:0;border-top:1px solid #1d2740;margin:4px 0}
+.si{vertical-align:-3px}.quick i{font-style:normal;display:inline-flex;margin-right:8px;color:var(--brand)}.mini i{font-style:normal;color:var(--brand)}
+.ic{position:relative;width:34px;height:34px;border-radius:50%;padding:0!important;display:inline-flex;align-items:center;justify-content:center;border:1px solid #1c3552!important;background:#0c111d;color:#7cc4f3!important;font-size:15px}
+.ic:hover{background:#0e2744}.bdg{position:absolute;top:-4px;right:-4px;background:var(--bad);color:#fff;border-radius:99px;font-size:10px;min-width:16px;height:16px;line-height:16px;text-align:center;font-weight:700;padding:0 3px}.bdg.a{background:var(--amber);color:#000}
+.usr{text-align:right;line-height:1.2;font-size:13px}.usr b{display:block}.usr span{color:#93a0bb;font-size:12px}
+.lic{font-size:12px;border:1px solid #1c3552;border-radius:99px;padding:3px 10px;color:#93a0bb;white-space:nowrap}.lic.ok{color:var(--ok);border-color:var(--ok)}
+footer{border-top:1px solid #12202f;background:#05070d;color:#8190ab;font-size:12px;padding:14px 16px;display:flex;gap:18px;justify-content:space-between;flex-wrap:wrap}
+footer a{color:#4db3f0;cursor:pointer;text-decoration:none}footer span.c{color:#93a0bb}
+body.auth footer{display:none}
+.two{display:grid;grid-template-columns:1.6fr 1fr;gap:14px;align-items:start}.two>.card{margin:0}
+@media (max-width:900px){.two{grid-template-columns:1fr}#nav .it,#nav .dd>button{padding:9px 10px;font-size:14px}.menu{position:static;box-shadow:none}.lic{display:none}}
+main{min-width:0;max-width:1180px;margin:0 auto;padding:16px}
+button{font:inherit;border:1px solid var(--brand);background:transparent;color:var(--brand);border-radius:6px;padding:7px 12px;cursor:pointer}
+button.p{background:var(--brandd);border-color:var(--brandd);color:#fff}button:disabled{opacity:.4;cursor:not-allowed}.fe{display:block;color:var(--bad);font-size:13px;font-weight:400;margin-top:4px;line-height:1.35}input[aria-invalid=true]{border-color:var(--bad)}.selbar{position:sticky;bottom:12px;display:flex;flex-wrap:wrap;gap:10px;align-items:center;background:var(--card);border:1px solid var(--brand);border-radius:10px;padding:10px 14px;margin-top:12px;box-shadow:0 8px 24px rgba(0,0,0,.45)}.selbar[hidden]{display:none}.need{font-size:13px;color:var(--mut);margin:8px 0 0}
+td button,.card table button{padding:3px 9px;white-space:nowrap}td{vertical-align:middle}
+.card{background:var(--card);border:1px solid var(--line);border-radius:10px;padding:16px;margin-bottom:14px;overflow-x:auto}
+h2{margin:0 0 12px;font-size:18px}
+.grid{display:grid;gap:10px;grid-template-columns:repeat(auto-fit,minmax(190px,1fr))}
+label{font-size:13px;color:var(--mut);display:block}
+input,select{font:inherit;width:100%;padding:7px;border:1px solid var(--line);border-radius:6px;background:var(--card);color:var(--ink)}
+table{width:100%;border-collapse:collapse}th,td{text-align:left;padding:7px;border-bottom:1px solid var(--line);vertical-align:top}
+.n{text-align:right;white-space:nowrap}.row{display:flex;gap:8px;flex-wrap:wrap;margin-top:12px}
+.warn{background:var(--warnbg);border-left:4px solid var(--bad);color:var(--bad);font-size:13px;font-weight:600;padding:6px 12px}
+.ov{position:fixed;inset:0;background:rgba(0,0,0,.62);z-index:200;display:flex;align-items:flex-start;justify-content:center;padding-top:14vh}
+.dlg{background:var(--card);border:1px solid var(--line);border-top:3px solid var(--brand);border-radius:10px;padding:18px 20px;width:min(440px,92vw);box-shadow:0 18px 50px rgba(0,0,0,.65)}
+.dlg.danger{border-top-color:var(--bad)}.dlg h3{margin:0 0 8px;font-size:17px}.dlg p{margin:0 0 14px;color:var(--ink);font-size:14px;line-height:1.5}
+.dlg .row{justify-content:flex-end;margin-top:6px}.dlg .row button+button{margin-left:10px}
+button.dg{background:var(--bad);border-color:var(--bad);color:#1b0a08;font-weight:600}
+button:focus-visible,input:focus-visible,select:focus-visible{outline:2px solid #6fc3ff;outline-offset:2px}
+.err{color:var(--bad);margin-top:8px}.mut{color:var(--mut)}code,pre{font-size:12px}pre{white-space:pre-wrap;word-break:break-all;max-height:320px;overflow:auto;background:var(--bg);padding:8px;border-radius:6px}
+.pill{display:inline-block;font-size:12px;font-weight:600;padding:1px 8px;border-radius:99px;border:1px solid currentColor;white-space:nowrap}
+.pill::before{margin-right:4px;font-weight:700}.pill.ok::before{content:'✓'}.pill.bad::before{content:'✕'}.pill.amber::before{content:'!'}.pill.mut::before{content:'•'}
+.pill.ok{color:var(--ok)}.pill.bad{color:var(--bad)}.pill.amber{color:var(--amber)}.pill.mut{color:var(--mut)}
+.tiles{display:grid;gap:12px;grid-template-columns:repeat(auto-fit,minmax(210px,1fr));margin-bottom:14px}
+.tile{background:var(--card);border:1px solid var(--line);border-radius:10px;padding:14px}.tile small{color:var(--mut);display:block}.tile b{font-size:22px;display:block;margin:2px 0}.tile span{color:var(--mut);font-size:13px}
+.tile.warnt{border-color:var(--amber)}.step{padding:5px 0}.step.done{color:var(--mut)}.step a{color:var(--brand);font-weight:600}
+.bars{display:flex;gap:10px;align-items:flex-end;height:130px}.bars div{flex:1;display:flex;flex-direction:column;align-items:center;justify-content:flex-end;height:100%}.bars i{display:block;width:100%;max-width:46px;background:var(--brand);border-radius:4px 4px 0 0;min-height:2px}.bars small{color:var(--mut);margin-top:4px}
+
+.kpis{display:grid;gap:12px;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));margin-bottom:12px}
+.kpi{background:var(--card);border:1px solid var(--line);border-left:3px solid var(--k,var(--brand));border-radius:10px;padding:12px 14px;position:relative;overflow:hidden}
+.kpi small{color:var(--mut);display:block;text-transform:uppercase;font-size:11px;letter-spacing:.05em}.kpi b{font-size:22px;display:block;margin:4px 0}.kpi span{color:var(--mut);font-size:12px}
+.kpi svg{position:absolute;right:8px;bottom:8px;width:90px;height:34px}
+.mini{display:grid;gap:12px;grid-template-columns:repeat(auto-fit,minmax(180px,1fr));margin-bottom:12px}
+.mini div{background:var(--card);border:1px solid var(--line);border-radius:10px;padding:10px 14px;display:flex;gap:10px;align-items:center}.mini i{font-style:normal;font-size:20px}.mini b{font-size:18px;display:block}.mini small{color:var(--mut)}
+.dash2{display:grid;gap:12px;grid-template-columns:2fr 1fr;margin-bottom:12px}.dash2 .card{margin:0}
+.seg{display:flex;gap:4px}.seg button{padding:2px 9px;font-size:12px}.seg button.on{background:var(--brandd);color:#fff}
+.act{list-style:none;margin:0;padding:0}.act li{display:flex;gap:8px;align-items:flex-start;padding:5px 0;border-bottom:1px solid var(--line);font-size:13px}.act li:last-child{border:0}
+.dot{width:8px;height:8px;border-radius:50%;background:var(--brand);margin-top:5px;flex-shrink:0}.dot.amber{background:var(--amber)}.dot.bad{background:var(--bad)}
+.quick{display:grid;gap:10px;grid-template-columns:repeat(auto-fit,minmax(110px,1fr))}.quick button{display:flex;flex-direction:column;align-items:center;gap:4px;padding:12px 6px;border-color:var(--line);color:var(--ink)}.quick i{font-style:normal;font-size:22px;color:var(--amber)}
+.chart text{fill:var(--mut);font-size:10px}
+@media (max-width:900px){.dash2{grid-template-columns:1fr}}
+
+.logo{display:flex;align-items:center;gap:12px}.mark{font-weight:800;font-size:20px;letter-spacing:.14em;color:#fff;border-left:4px solid var(--brand);padding-left:8px}
+body.auth header,body.auth #banner,body.auth #nav{display:none}body.auth .shell{display:block;min-height:100vh}body.auth{background:#05070d}body.auth main{max-width:none;padding:0}
+.mk{height:30px}.mark{border-left:0!important;padding-left:0!important}
+.authpg{position:relative;min-height:100vh;display:grid;grid-template-columns:minmax(0,1.2fr) minmax(0,1fr);color:#e8edf8;background:#03070d;overflow:hidden}
+.tri{position:absolute;inset:0;width:100%;height:100%}
+.auth-l,.auth-r{position:relative;z-index:1}
+.bgx{position:absolute;inset:0;overflow:hidden;pointer-events:none;background:radial-gradient(900px 600px at 18% 42%,rgba(15,134,214,.22),transparent 62%),radial-gradient(700px 520px at 88% 88%,rgba(32,214,160,.13),transparent 60%),linear-gradient(160deg,#04101d,#02060b 70%)}
+.bgx .dots{position:absolute;inset:0;background-image:radial-gradient(rgba(120,180,230,.20) 1px,transparent 1.4px);background-size:34px 34px;-webkit-mask-image:radial-gradient(ellipse at 30% 45%,#000 10%,transparent 72%);mask-image:radial-gradient(ellipse at 30% 45%,#000 10%,transparent 72%)}
+.bgx .wv{position:absolute;left:0;width:200%;height:48%;animation:wvs linear infinite}
+.bgx .wv.w1{bottom:-2%;animation-duration:70s}.bgx .wv.w2{bottom:6%;animation-duration:52s;animation-direction:reverse}.bgx .wv.w3{bottom:14%;animation-duration:96s}
+@keyframes wvs{from{transform:translateX(0)}to{transform:translateX(-50%)}}
+.bgx .orb{position:absolute;border-radius:50%;filter:blur(70px);animation:orb 24s ease-in-out infinite alternate}
+.bgx .orb.o1{width:420px;height:420px;left:6%;top:18%;background:rgba(15,134,214,.28)}.bgx .orb.o2{width:340px;height:340px;right:14%;bottom:6%;background:rgba(32,214,160,.16);animation-delay:-9s}
+/* D aurora */
+@media (prefers-reduced-motion:reduce){.bgx .wv,.bgx .orb{animation:none}}
+.auth-l{padding:32px 48px;display:flex;flex-direction:column;justify-content:center;align-items:center;min-height:100vh}
+.chips{display:flex;gap:8px;flex-wrap:wrap}.chip{font-size:12.5px;border:1px solid #24405f;background:rgba(8,20,36,.65);color:#cfe3f3;border-radius:99px;padding:4px 12px}.chip.okc{color:var(--ok);border-color:var(--ok)}.chip.warnc{color:#e3b341;border-color:#e3b341}
+.auth-l .hero{display:flex;align-items:center;gap:30px}.auth-l .hero img{height:190px;filter:drop-shadow(0 0 28px rgba(15,134,214,.45))}
+.auth-l .hero h1{margin:0;font-size:96px;font-weight:800;letter-spacing:.08em;color:#fff;line-height:1}.auth-l .hero p{margin:10px 0 0;color:#8cc9f0;font-size:17px}
+.feats{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:14px}
+.feat{background:rgba(10,18,32,.74);border:1px solid #1d2c44;border-radius:12px;padding:16px}.feat .fi{width:36px;height:36px;border-radius:10px;background:#0d2a47;display:flex;align-items:center;justify-content:center;color:#4db3f0}.feat .fi svg{width:19px;height:19px}
+.feat b{display:block;font-size:14.5px;margin:10px 0 4px}.feat p{margin:0;font-size:13px;color:#a9bdd6;line-height:1.5}
+.auth-l .copy{font-size:12.5px;color:#8aa6bd}
+.auth-r{display:flex;align-items:center;justify-content:center;padding:32px 28px;overflow:auto;max-height:100vh}
+.authcard{width:100%;max-width:450px;background:rgba(10,14,24,.93);border:1px solid #1f2d46;border-radius:16px;padding:36px 36px 30px;box-shadow:0 24px 70px rgba(0,0,0,.55)}
+.ac-head{display:flex;align-items:center;gap:14px;margin-bottom:26px}.ac-head img{height:46px}.ac-head h2{margin:0;font-size:26px;font-weight:700}.ac-head p{margin:3px 0 0;color:#9db4cf;font-size:14.5px}
+.authcard label{display:block;text-align:left;color:#b8d4ea;font-size:14px;margin-bottom:14px}
+.authcard input:not([type=checkbox]){width:100%;box-sizing:border-box;height:52px;font-size:16px;background:#0b1322;border:1px solid #2a3d5c;color:#e8edf8;border-radius:10px;padding:0 14px;margin:6px 0 0;text-align:left}
+.authcard input:not([type=checkbox]):focus{outline:0;border-color:#4db3f0;box-shadow:0 0 0 3px rgba(77,179,240,.25)}
+.pw{position:relative}.pw input{padding-right:84px!important}.pw .eye{position:absolute;right:8px;bottom:8px;height:36px;border:0;background:transparent;color:#9db4cf;font-size:13px;padding:0 10px;border-radius:8px}.pw .eye:hover{color:#fff;background:#14213a}
+.caps{color:#e3b341;font-size:13.5px;margin:-6px 0 12px;text-align:left}
+.opts{display:flex;justify-content:space-between;align-items:center;gap:10px;margin:2px 0 20px;font-size:13.5px}.opts a{color:#4db3f0;cursor:pointer;text-decoration:underline;text-underline-offset:3px}
+.authcard .chk{display:flex;align-items:center;gap:8px;margin:0;color:#cfe3f3;cursor:pointer}.authcard .chk input{width:18px;height:18px;margin:0;accent-color:#0d6fb5}
+.authcard .go{width:100%;height:52px;font-size:16px;border-radius:10px;background:var(--brandd);border:1px solid #3aa0e6;color:#fff;font-weight:600;margin-top:4px}.authcard .go:hover:not(:disabled){background:#1180d0}.authcard .go:disabled{opacity:.7}
+.authcard .err{min-height:20px;margin-top:12px;font-size:14px;text-align:center}.authcard .mut{color:#9db4cf}
+.authcard .sub{margin:-12px 0 18px;color:#9db4cf;font-size:14px}
+@media (max-width:980px){.authpg{grid-template-columns:1fr}.auth-l{min-height:0;padding:20px;gap:14px}.auth-l .hero img{height:72px}.auth-l .hero h1{font-size:46px}.auth-l .hero p{font-size:14px}.feats,.auth-l .copy{display:none}.auth-r{max-height:none;padding:16px 16px 28px}.authcard{padding:26px 22px}}
+kbd{border:1px solid var(--line);border-bottom-width:2px;border-radius:4px;padding:0 5px;font-size:12px}
+@media print{header,#nav,footer,#banner,.row{display:none!important}.card{border:0}}
+
+/* ---- v0.5.0: menu lateral, cartões com variação, gráfico de área ---- */
+.layout{display:block}.col{min-width:0}
+body.lay-side:not(.auth) .layout{display:grid;grid-template-columns:240px minmax(0,1fr);min-height:100vh}
+#side{display:none;background:#080b12;border-right:1px solid var(--line);flex-direction:column;position:sticky;top:0;height:100vh;overflow-y:auto;padding:16px 12px}
+body.lay-side:not(.auth) #side{display:flex}
+.slogo{display:flex;align-items:center;gap:10px;padding:2px 8px 16px}.slogo .mark{font-size:19px}
+#sideNav{display:flex;flex-direction:column;gap:2px;flex:1}
+.sl{font-size:12px;color:var(--mut);padding:14px 10px 6px;letter-spacing:.02em}
+.si-it{display:flex;align-items:center;gap:10px;width:100%;text-align:left;border:0;border-radius:8px;background:transparent;color:#cdd5e6;padding:6px 10px;font-size:14px}
+.si-it:hover{background:#111827;color:#fff}.si-it.on{background:#161d2e;color:#fff;font-weight:600}
+.sic{width:18px;height:18px;display:inline-flex;align-items:center;justify-content:center;flex:none;color:#9fb3d6}.sic svg{width:17px;height:17px}.si-it.on .sic{color:#5bb6f5}
+.sic.dot0::before{content:'';width:5px;height:5px;border-radius:50%;background:#4a5870}
+.sfoot{margin-top:12px;border:1px solid var(--line);border-radius:10px;padding:10px 12px;font-size:12px;color:var(--mut);line-height:1.6}
+body.lay-side:not(.auth) #nav{display:none}
+body.lay-side header{background:var(--bg);border-bottom:1px solid var(--line);border-image:none;padding:10px 24px}
+body.lay-side header .mk,body.lay-side header .mark{display:none}
+body.lay-side:not(.auth) main{max-width:1240px;padding:22px 24px}
+body.lay-side footer{padding-left:24px;padding-right:24px}
+@media (max-width:900px){body.lay-side:not(.auth) .layout{display:block}body.lay-side:not(.auth) #side{display:none}body.lay-side:not(.auth) #nav{display:flex}body.lay-side header .mk,body.lay-side header .mark{display:inline}}
+.kpi{border:1px solid var(--line);border-left:1px solid var(--line);border-radius:12px;padding:16px 18px;background:var(--card)}
+.kpi .kh{display:flex;justify-content:space-between;align-items:center;gap:8px}
+.kpi small{text-transform:none;font-size:13px;letter-spacing:0;color:var(--mut);display:block}
+.kpi b{font-size:28px;font-weight:600;margin:10px 0 4px;letter-spacing:-.01em}
+.kpi.click{cursor:pointer}.kpi.click:hover{border-color:#2a4262}
+.dl{font-size:12px;font-weight:600;padding:2px 8px;border-radius:99px;border:1px solid currentColor;white-space:nowrap}.dl.ok{color:var(--ok)}.dl.bad{color:var(--bad)}
+.ch{position:relative}.ch svg text{fill:var(--mut);font-size:11px}
+.ch .tip{position:absolute;pointer-events:none;background:#111827;border:1px solid #2a3a55;border-radius:8px;padding:6px 10px;font-size:12px;white-space:nowrap;display:none;z-index:5}
+.ch .tip b{display:block;font-size:14px;margin-top:2px}
+.card{border-radius:12px}
+.st th[data-s]{cursor:pointer;user-select:none;white-space:nowrap}.st th[data-s]:hover{color:#fff}.st th[aria-sort]::after{content:' ▲';font-size:10px;color:#5bb6f5}.st th[aria-sort=descending]::after{content:' ▼'}
+.cnt{font-size:12px;color:var(--mut);margin:8px 0 0}.empty{text-align:center;padding:22px 10px;color:var(--mut)}.empty p{margin:0 0 12px}
+details.more{margin:10px 0;border:1px solid var(--line);border-radius:8px;padding:8px 12px}details.more summary{cursor:pointer;color:var(--mut);font-size:13px}details.more[open] summary{margin-bottom:8px}
+kbd{font:12px/1 system-ui;border:1px solid var(--line);border-bottom-width:2px;border-radius:5px;padding:2px 6px;background:var(--bg)}
+@media print{#side{display:none!important}.layout{display:block!important}}
+</style>
+</head>
+<body>
+<div class="layout"><aside id="side"><div class="slogo"><img class="mk" src="/assets/emblema.png" alt=""><span class="mark">VGT</span></div><nav id="sideNav" aria-label="Menu principal"></nav><div class="sfoot" id="sfoot"></div></aside>
+<div class="col">
+<header><div class="logo"><img class="mk" src="/assets/emblema.png" alt=""><span class="mark">VGT</span><small id="who"></small></div><div class="hr" id="out"></div></header>
+<nav id="nav"></nav>
+<div id="banner"></div>
+<div class="shell"><main id="app"></main></div>
+<footer id="foot"></footer>
+</div></div>
+<script>
+const BUILD='17';
+let token=null, me=null, status={}, cache={customers:[],products:[],series:[]}, draft=[];
+try{token=sessionStorage.getItem('tk')}catch(e){}
+const $=id=>document.getElementById(id);
+const esc=s=>String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const kz=v=>Number(v).toLocaleString('pt-PT',{minimumFractionDigits:2,maximumFractionDigits:2})+' Kz';
+const _i=d=>`<svg class="si" viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">${d}</svg>`;
+const IC={cart:_i('<circle cx="9" cy="20" r="1.4"/><circle cx="18" cy="20" r="1.4"/><path d="M3 4h2.5l2.2 11h10.6L21 8H6.2"/>'),
+ doc:_i('<path d="M6 3h8l4 4v14H6z"/><path d="M14 3v4h4M9 12h6M9 16h6"/>'),
+ folder:_i('<path d="M3 6.5A1.5 1.5 0 0 1 4.5 5H9l2 2.5h8.5A1.5 1.5 0 0 1 21 9v9a1.5 1.5 0 0 1-1.5 1.5h-15A1.5 1.5 0 0 1 3 18z"/>'),
+ users:_i('<circle cx="9" cy="8" r="3.2"/><path d="M3 20c.4-3.6 3-5.5 6-5.5s5.6 1.9 6 5.5"/><path d="M16 5.2a3 3 0 0 1 0 5.6M18 14.8c1.8.6 3 2.3 3.2 5"/>'),
+ menu:_i('<path d="M4 6h16M4 12h16M4 18h16"/>'),home:_i('<path d="M4 11.5 12 4l8 7.5V20H4z"/><path d="M10 20v-5h4v5"/>'),
+ box:_i('<path d="M3.5 7.5 12 3l8.5 4.5v9L12 21l-8.5-4.5z"/><path d="M3.5 7.5 12 12l8.5-4.5M12 12v9"/>'),
+ chart:_i('<path d="M4 20V10M10 20V4M16 20v-7M22 20H2"/>'),
+ trend:_i('<path d="M3 17l6-6 4 4 8-9"/><path d="M15 6h6v6"/>'),
+ mail:_i('<rect x="3" y="5" width="18" height="14" rx="2"/><path d="m3.5 7 8.5 6 8.5-6"/>'),
+ bell:_i('<path d="M6 17V11a6 6 0 0 1 12 0v6l1.5 2h-15z"/><path d="M10 21h4"/>'),
+ plus:_i('<path d="M12 5v14M5 12h14"/>'),
+ help:_i('<circle cx="12" cy="12" r="9"/><path d="M9.5 9.5a2.5 2.5 0 1 1 3.5 2.3c-.7.4-1 .9-1 1.7M12 17h.01"/>'),
+ check:_i('<path d="m5 12.5 4.5 4.5L19 7.5"/>'),x:_i('<path d="M6 6l12 12M18 6 6 18"/>')};
+const ptMsg=m=>({'Field required':'campo obrigatório','Input should be a valid integer':'tem de ser um número inteiro','Input should be a valid number':'tem de ser um número','Input should be a valid string':'texto inválido','Value error':'valor inválido'}[m]||(/at least/.test(m)?'demasiado curto':/valid/.test(m)?'valor inválido':m));
+const FLD={name:'nome',tax_id:'NIF',address:'morada',city:'cidade',email:'e-mail',phone:'telefone',quantity:'quantidade',unit_price:'preço',password:'palavra-passe',username:'utilizador',code:'código',description:'descrição',amount:'valor',reason:'motivo',items:'itens',customer_id:'cliente',document_type:'tipo de documento'};
+const humanErr=e=>e&&e.pt?e.message:'Ocorreu um erro inesperado neste ecrã. Volte ao Painel e tente de novo; se continuar, contacte o suporte e diga o que estava a fazer.';
+const perr=m=>{const e=new Error(m);e.pt=true;return e};
+async function api(path,opts={}){
+  let r;try{r=await fetch(path,{method:opts.method||'GET',headers:{'Content-Type':'application/json',...(token?{Authorization:'Bearer '+token}:{})},body:opts.body?JSON.stringify(opts.body):undefined})}catch(x){throw perr('Não foi possível falar com o programa. Veja se a janela do VGT continua aberta e tente de novo.')}
+  if(r.status===401&&token){logout();throw perr('Sessão expirada. Entre outra vez.')}
+  const type=r.headers.get('content-type')||'';
+  const data=type.includes('json')?await r.json():await r.text();
+  if(!r.ok)throw perr((data&&data.detail&&(typeof data.detail==='string'?data.detail:'Dados inválidos: '+data.detail.map(d=>(FLD[d.loc[d.loc.length-1]]||d.loc.slice(1).join('.')||'campo')+' – '+ptMsg(d.msg)).join('; ')))||(r.status>=500?'O programa teve um problema ao tratar o pedido. Tente outra vez.':'Não foi possível concluir (código '+r.status+').'));
+  return data;
+}
+const fail=(e,id='msg')=>{const m=humanErr(e);if(!e.pt)console.error(e);const el=$(id);if(el)el.textContent=m;else alert(m)};
+function logout(){try{if(token)fetch('/api/logout',{method:'POST',headers:{Authorization:'Bearer '+token}})}catch(e){}token=null;try{sessionStorage.removeItem('tk')}catch(e){}start()}
+async function start(){
+  status=await api('/api/status');
+  if(!status.installed)return vSetup();
+  if(!token)return vLogin();
+  try{me=await api('/api/me')}catch(e){return vLogin()}
+  document.body.classList.remove('auth');banner();
+  $('who').textContent=whoText();drawTop();drawFoot();
+  go(me.role==='caixa'?'caixa':'home');
+}
+// ---- validação ao sair do campo: o que está mal, porquê e o que fazer; nunca apaga o que se escreveu ----
+const VMSG={
+ nif:v=>{const t=v.replace(/[\s.-]/g,'');if(!t||/^(\d{10}|\d{9}[A-Za-z]{2}\d{3}|999999999)$/.test(t))return '';return `O NIF «${v.trim()}» não é válido: ${/^\d+$/.test(t)?'tem '+t.length+' dígitos':'não tem o formato de um NIF'}. Uma empresa tem 10 dígitos e uma pessoa singular tem 9 dígitos, 2 letras e 3 dígitos. Confira o número e corrija-o.`},
+ mail:v=>!v.trim()||/^[^@\s,;]+@[^@\s,;]+\.[^@\s,;]+$/.test(v.trim())?'':`O e-mail «${v.trim()}» não é válido. Falta o @ ou o domínio (por exemplo, nome@empresa.ao). Corrija o endereço.`,
+ tel:v=>!v.trim()||(/^\+?[\d\s().-]+$/.test(v.trim())&&v.replace(/\D/g,'').length>=7)?'':'O telefone só pode ter números, espaços e o sinal + no início, com pelo menos 7 dígitos. Corrija o número.'};
+const VMAP={c_nif:'nif',f_nif:'nif',s_nif:'nif',e_nif:'nif',c_mail:'mail',f_mail:'mail',e_mail:'mail',c_phone:'tel',f_phone:'tel',e_phone:'tel'};
+function vshow(el,msg){
+  let m=document.getElementById(el.id+'_e');
+  if(msg){if(!m){m=document.createElement('small');m.className='fe';m.id=el.id+'_e';m.setAttribute('role','alert');el.insertAdjacentElement('afterend',m)}
+    m.textContent=msg;el.setAttribute('aria-invalid','true');el.setAttribute('aria-describedby',m.id)}
+  else{if(m)m.remove();el.removeAttribute('aria-invalid');el.removeAttribute('aria-describedby')}
+}
+function vcheck(ids){let first=null;for(const id of ids){const el=$(id);const k=VMAP[id];if(!el||!k)continue;const m=VMSG[k](el.value);vshow(el,m);if(m&&!first)first=el}if(first){first.focus();return false}return true}
+document.addEventListener('focusout',e=>{const k=e.target&&VMAP[e.target.id];if(k)vshow(e.target,VMSG[k](e.target.value))});
+document.addEventListener('input',e=>{const el=e.target,k=el&&VMAP[el.id];if(k&&el.getAttribute('aria-invalid')==='true'&&!VMSG[k](el.value))vshow(el,'')});
+const num=v=>Number(String(v).trim().replace(',','.'));
+const REGIMES=[['GERAL','Regime geral'],['SIMPLIFICADO','Regime simplificado'],['EXCLUSAO','Regime de exclusão']];
+const REGHELP={GERAL:'Cobra IVA aos clientes e entrega-o à AGT. É o regime de quem factura 350 milhões de Kz por ano ou mais, ou que o escolha.',
+  SIMPLIFICADO:'Para quem factura de 25 milhões até menos de 350 milhões de Kz por ano. Os documentos saem sem IVA e com a menção «IVA — Regime Simplificado». O cálculo e a declaração dos 7% ainda não estão no programa.',
+  EXCLUSAO:'Para quem factura menos de 25 milhões de Kz por ano. Os documentos saem sem IVA e com a menção «IVA — Regime de Exclusão».'};
+const REGMEN={M00:'IVA — Regime Simplificado',M04:'IVA — Regime de Exclusão'};
+const regName=k=>(REGIMES.find(r=>r[0]===k)||[,'Regime geral'])[1];
+const regimeSel=(id,cur)=>`<label>Regime de IVA<select id="${id}" onchange="$('${id}_h').textContent=REGHELP[this.value]">${REGIMES.map(([k,n])=>`<option value="${k}" ${k===(cur||'GERAL')?'selected':''}>${n}</option>`).join('')}</select></label><p class="mut" id="${id}_h" style="grid-column:1/-1;margin:0">${REGHELP[cur||'GERAL']}</p>`;
+const whoText=()=>`${me.company} · NIF ${me.nif}${me.vat_regime&&me.vat_regime!=='GERAL'?' · '+regName(me.vat_regime):''}`;
+function field(id,label,type='text',val=''){return `<label>${label}<input id="${id}" type="${type}" value="${esc(val)}"></label>`}
+function seeded(n){return()=>{n|=0;n=n+0x6D2B79F5|0;let t=Math.imul(n^n>>>15,1|n);t=t+Math.imul(t^t>>>7,61|t)^t;return((t^t>>>14)>>>0)/4294967296}}
+function bgWaves(){
+  const mk=(base,a1,a2,p1,p2,c1,c2,op)=>{let d='';for(let x=0;x<=1600;x+=20){const y=base+a1*Math.sin(2*Math.PI*x/800+p1)+a2*Math.sin(2*Math.PI*x/400+p2);d+=(x?'L':'M')+x+','+y.toFixed(1)+' '}
+    const id='g'+Math.round(base+op*100);
+    return `<svg class="wv" viewBox="0 0 1600 300" preserveAspectRatio="none" aria-hidden="true"><defs><linearGradient id="${id}" x1="0" x2="1"><stop offset="0" stop-color="${c1}"/><stop offset=".5" stop-color="${c2}"/><stop offset="1" stop-color="${c1}"/></linearGradient><linearGradient id="${id}f" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#0f86d6" stop-opacity="${op}"/><stop offset="1" stop-color="#0f86d6" stop-opacity="0"/></linearGradient></defs><path d="${d}L1600,300 L0,300 Z" fill="url(#${id}f)"/><path d="${d}" fill="none" stroke="url(#${id})" stroke-width="1.6" stroke-opacity=".7"/></svg>`};
+  return `<div class="bgx"><div class="dots"></div><div class="orb o1"></div><div class="orb o2"></div>`+
+    mk(150,34,14,0,1,'#0f86d6','#20d6a0',.20).replace('class="wv"','class="wv w3"')+mk(160,26,10,2,0,'#20d6a0','#4db3f0',.16).replace('class="wv"','class="wv w2"')+mk(170,20,8,4,2,'#4db3f0','#20d6a0',.28).replace('class="wv"','class="wv w1"')+`</div>`;
+}
+function authBg(){return bgWaves()}
+function authShell(inner){
+  document.body.classList.add('auth');$('nav').innerHTML='';$('sideNav').innerHTML='';$('who').textContent='';$('out').innerHTML='';
+  $('app').innerHTML=`<div class="authpg">${authBg()}
+  <section class="auth-l"><div class="hero"><img src="/assets/emblema.png" alt=""><div><h1>VGT</h1><p>Facturação electrónica para Angola</p></div></div></section>
+  <section class="auth-r"><div class="authcard">${inner}</div></section></div>`;
+}
+function vSetup(){
+  authShell(`<div class="ac-head"><img src="/assets/emblema.png" alt=""><div><h2>Instalação</h2><p>Dados da empresa e do administrador.</p></div></div>
+  ${field('s_nif','NIF')}${field('s_name','Nome da empresa')}${field('s_addr','Endereço')}${field('s_city','Cidade')}${regimeSel('s_reg','GERAL')}${field('s_user','Utilizador administrador')}${field('s_pass','Palavra-passe (mín. 8)','password')}
+  <button class="go" onclick="doSetup()">Instalar</button><div class="err" id="msg" role="alert"></div>`);
+  $('s_nif').focus();
+}
+async function doSetup(){
+  if(!vcheck(['s_nif']))return;
+  try{await api('/api/setup',{method:'POST',body:{nif:$('s_nif').value,name:$('s_name').value,address:$('s_addr').value,city:$('s_city').value,admin_username:$('s_user').value,admin_password:$('s_pass').value,vat_regime:$('s_reg').value}});start()}catch(e){fail(e)}
+}
+function forgot(){
+  const mac=/Mac/i.test(navigator.platform||''),dir=mac?'~/Library/Application Support/Facturacao':'%LOCALAPPDATA%\\Facturacao';
+  tell('Se há outro administrador, peça-lhe que redefina a sua palavra-passe em Configurações ▸ Utilizadores.\n\nSe é o único administrador: feche o VGT, crie na pasta dos dados ('+dir+') um ficheiro de texto chamado «redefinir-palavra-passe.txt» com duas linhas (na primeira o seu utilizador, na segunda a nova palavra-passe, com pelo menos 8 caracteres) e volte a abrir o VGT. O ficheiro é usado uma só vez e apagado.','Esqueceu a palavra-passe?');
+}
+function vLogin(){
+  let u='';try{u=localStorage.getItem('vgt_user')||''}catch(e){}
+  authShell(`<div class="ac-head"><img src="/assets/emblema.png" alt=""><div><h2>Entrar</h2><p>Introduza os seus dados de acesso.</p></div></div>
+  <label>Utilizador<input id="l_user" autocomplete="username" autocapitalize="none" spellcheck="false" value="${esc(u)}"></label>
+  <label>Palavra-passe<div class="pw"><input id="l_pass" type="password" autocomplete="current-password"><button type="button" class="eye" id="l_eye" aria-label="Mostrar a palavra-passe" onclick="const i=$('l_pass'),h=i.type==='password';i.type=h?'text':'password';this.textContent=h?'Ocultar':'Ver';this.setAttribute('aria-label',h?'Ocultar a palavra-passe':'Mostrar a palavra-passe')">Ver</button></div></label>
+  <div class="caps" id="caps" hidden>⚠ Caps Lock ligado: as letras saem em maiúsculas.</div>
+  <div class="opts"><label class="chk"><input type="checkbox" id="l_rem" ${u?'checked':''}> Lembrar o utilizador</label><a onclick="forgot()" tabindex="0" role="button" onkeydown="if(event.key==='Enter')forgot()">Esqueceu a palavra-passe?</a></div>
+  <button class="go" id="l_go" onclick="doLogin()">Entrar</button><div class="err" id="msg" role="alert"></div>`);
+  ['l_user','l_pass'].forEach(i=>{$(i).onkeydown=e=>{if(e.key==='Enter')doLogin();capsCheck(e)};$(i).onkeyup=capsCheck});
+  (u?$('l_pass'):$('l_user')).focus();
+}
+function capsCheck(e){const c=$('caps');if(c&&e.getModifierState)c.hidden=!e.getModifierState('CapsLock')}
+async function doLogin(){
+  const rel=lock($('l_go'),'A entrar…');if(!rel)return;
+  try{const r=await api('/api/login',{method:'POST',body:{username:$('l_user').value,password:$('l_pass').value}});token=r.token;try{sessionStorage.setItem('tk',token)}catch(e){}
+    try{if($('l_rem').checked)localStorage.setItem('vgt_user',$('l_user').value.trim());else localStorage.removeItem('vgt_user')}catch(e){}
+    start()}catch(e){fail(e);const p=$('l_pass');if(p){p.select();p.focus()}}finally{rel()}
+}
+let LAY='side';try{LAY=localStorage.getItem('vgt_lay')||'side'}catch(e){}
+function applyLay(){document.body.classList.toggle('lay-side',LAY==='side');document.body.classList.toggle('lay-top',LAY!=='side')}
+function toggleLay(){LAY=LAY==='side'?'top':'side';try{localStorage.setItem('vgt_lay',LAY)}catch(e){}applyLay()}
+applyLay();
+const NAV=[{k:'home',n:'Painel'},{k:'caixa',n:'Caixa'},
+ {n:'Facturas',t:'FT'},{n:'Proformas',t:'PP'},{n:'Orçamentos',t:'OR'},{n:'Notas de débito',t:'ND'},
+ {n:'Cadastros',sub:[['clientes','Clientes'],['produtos','Produtos e serviços'],['stock','Stock'],['fornecedores','Fornecedores'],['compras','Compras'],['series','Séries'],['avencas','Avenças']]},
+ {n:'Relatórios',sub:[['fecho','Fecho do mês'],['relatorios','Relatórios de vendas e margem'],['extracto','Extracto de vendas (PDF)'],['contacorrente','Conta corrente de cliente'],['saft','Exportar SAF-T'],['painel','Painel de empresas']]},
+ {n:'Configurações',sub:[['empresa','Dados da empresa'],['bancos','Dados bancários'],['logo','Logótipo'],['importar','Importar / migração de dados'],['agt','AGT e contingência'],['users','Utilizadores'],['copias','Cópias de segurança'],['empresas','Empresas e cópias'],['ajuda','Ajuda']]}];
+const ADMIN_VIEWS=['copias','bancos','logo','empresa','importar','agt','users','empresas','painel'];
+const ROLE_VIEWS={caixa:['caixa','docs','clientes','produtos','ajuda'],contabilista:['avencas','contacorrente','extracto','saft','home','docs','clientes','produtos','stock','fornecedores','compras','compra','series','fecho','relatorios','ajuda']};
+const ROLE_NAMES={admin:'Administrador',operator:'Operador',caixa:'Caixa',contabilista:'Contabilista (só leitura)'};
+const allowedView=k=>!me||me.role==='admin'||(me.role==='operator'?!ADMIN_VIEWS.includes(k):(ROLE_VIEWS[me.role]||[]).includes(k));
+const TN={FT:'Factura',FR:'Factura/Recibo',NC:'Nota de Crédito',RC:'Recibo',ND:'Nota de Débito',FA:'Factura de Adiantamento',FG:'Factura Global',OR:'Orçamento',PP:'Factura Proforma',GT:'Guia de Transporte'};
+const ST={PENDING:['Por comunicar','amber'],VALID:['Validado','ok'],INVALID:['Rejeitado pela AGT','bad'],PENALTY:['Validado com penalização','amber'],NOT_APPLICABLE:['Sem valor fiscal','mut']};
+function stBadge(d){
+  if(d.annulled_at||d.annulled)return '<span class="pill bad">Anulado</span>';
+  const s=ST[d.agt_validation_status]||[d.agt_validation_status,'mut'];
+  return `<span class="pill ${s[1]}">${s[0]}</span>${d.in_contingency?' <span class="pill amber">Contingência</span>':''}`;
+}
+const PAY=[['NU','Numerário'],['TB','Transferência bancária'],['MB','Multicaixa'],['CD','Cartão de débito'],['CC','Cartão de crédito'],['CH','Cheque'],['OU','Outro']];
+const PAYN=Object.fromEntries(PAY);
+function banner(){
+  const c=me&&me.compliance,b=[];
+  if(status.build!==BUILD)b.push('O programa está desactualizado em relação ao ecrã: feche a janela preta do VGT (ou o INICIAR-WINDOWS.bat) e abra-o de novo. Enquanto não o fizer, alguns ecrãs podem dar erro.');
+  if(!status.validated)b.push('Software ainda sem número de validação da AGT: os documentos não têm validade fiscal.');
+  if(c){
+    if(c.in_contingency)b.push('Empresa em contingência: os documentos saem com a menção «Emitido em contingência, pendente de autorização»'+(c.contingency_notified_at?'':' · falta avisar a AGT'));
+    if(c.blocked)b.push('Emissão bloqueada: mais de 60 dias sem comunicar com a AGT.');
+    else if(c.days_without_agt>45)b.push(`Há ${c.days_without_agt} dias sem comunicar com a AGT (bloqueio aos 60).`);
+    if(c.pending_near_24h>0)b.push(`${c.pending_near_24h} documento(s) por enviar há mais de 20 h: faltam menos de 4 h para a penalização das 24 h.`);
+    if(c.pending_over_24h>0)b.push(`${c.pending_over_24h} documento(s) por enviar há mais de 24 h (risco de penalização).`);
+  }
+  $('banner').innerHTML=b.map(t=>`<div class="warn">${esc(t)}</div>`).join('');
+}
+// ---- diálogos próprios (na janela do programa os alert/confirm/prompt do sistema são pouco fiáveis) ----
+function dlg(o){return new Promise(done=>{
+  const prev=document.activeElement,ov=document.createElement('div');ov.className='ov';
+  ov.innerHTML=`<div class="dlg${o.danger?' danger':''}" role="dialog" aria-modal="true" aria-labelledby="dl_t"><h3 id="dl_t">${esc(o.title||'')}</h3><p>${esc(o.msg||'').replace(/\n/g,'<br>')}</p>${o.input?`<input id="dl_in" type="${o.input}" autocomplete="off">`:''}<div class="row">${o.single?'':`<button id="dl_c">${esc(o.cancel||'Cancelar')}</button>`}<button id="dl_o" class="${o.danger?'dg':'p'}">${esc(o.ok||'OK')}</button></div></div>`;
+  document.body.appendChild(ov);
+  const fin=v=>{document.removeEventListener('keydown',key,true);ov.remove();try{prev&&prev.focus&&prev.focus()}catch(e){}done(v)};
+  const val=()=>o.input?$('dl_in').value:true;
+  const key=e=>{if(e.key==='Escape'){e.preventDefault();e.stopPropagation();fin(o.single?true:(o.input?null:false))}
+    else if(e.key==='Enter'&&o.input&&e.target.id==='dl_in'){e.preventDefault();fin(val())}
+    else if(e.key==='Tab'){const f=[...ov.querySelectorAll('input,button')];const i=f.indexOf(document.activeElement);e.preventDefault();f[(i+(e.shiftKey?-1:1)+f.length)%f.length].focus()}};
+  document.addEventListener('keydown',key,true);
+  $('dl_o').onclick=()=>fin(val());const c=$('dl_c');if(c)c.onclick=()=>fin(o.input?null:false);
+  ov.onmousedown=e=>{if(e.target===ov&&!o.single)fin(o.input?null:false)};
+  // acção perigosa: o foco começa em «Cancelar», para que um Enter distraído não a execute
+  (o.input?$('dl_in'):(o.danger&&c?c:$('dl_o'))).focus();
+})}
+const ask=(title,msg,ok,danger=false)=>dlg({title,msg,ok,danger});
+const askText=(title,msg,ok,type='text')=>dlg({title,msg,ok,input:type});
+const tell=(msg,title='Aviso')=>dlg({title,msg,single:true});
+window.alert=m=>{tell(String(m))};
+// bloqueia o botão enquanto a operação corre (evita duplo clique e documentos duplicados)
+const clicked=()=>{const e=window.event,t=e&&e.target&&e.target.closest?e.target.closest('button'):null;return t||document.activeElement};
+let _busy=false;
+function lock(b,txt='A processar…'){
+  if(_busy)return null;_busy=true;const t=b&&b.tagName==='BUTTON'?b:null,old=t&&t.textContent;
+  if(t){t.disabled=true;t.textContent=txt}
+  return()=>{_busy=false;if(t&&t.isConnected){t.disabled=false;t.textContent=old}};
+}
+const desktop=()=>!!(window.pywebview&&window.pywebview.api&&window.pywebview.api.save);
+function toast(msg,path){
+  const t=document.createElement('div');t.style.cssText='position:fixed;right:18px;bottom:18px;z-index:120;background:#0b1a2e;border:1px solid var(--brand);border-radius:10px;padding:12px 16px;max-width:420px;box-shadow:0 8px 30px rgba(0,0,0,.5)';
+  t.innerHTML=`<div>${esc(msg)}</div>${path?`<div class="row" style="margin-top:8px"><button class="p" id="tt_o">Abrir</button><button id="tt_x">Fechar</button></div>`:''}`;document.body.appendChild(t);
+  if(path){$('tt_o').onclick=()=>{pywebview.api.open_path(path);t.remove()};$('tt_x').onclick=()=>t.remove()}
+  setTimeout(()=>t.remove(),path?15000:5000);
+}
+async function download(path,name,init){
+  const rel=lock(clicked(),'A gerar…');if(!rel)return;
+  try{const hd={Authorization:'Bearer '+token};if(init&&init.body)hd['Content-Type']='application/json';const r=await fetch(path,{method:(init&&init.method)||'GET',headers:hd,body:init&&init.body});
+    if(!r.ok){let m='Erro '+r.status;try{m=(await r.json()).detail||m}catch(e){}throw perr(m)}
+    const blob=await r.blob();
+    if(desktop()){   // na janela do programa: diálogo «Guardar como» do sistema, com o nome certo
+      const b64=await new Promise((ok,ko)=>{const f=new FileReader();f.onload=()=>ok(String(f.result).split(',')[1]||'');f.onerror=ko;f.readAsDataURL(blob)});
+      const res=await pywebview.api.save(name,b64);
+      if(res&&res.path)toast('Guardado em '+res.path,res.path);
+      return;
+    }
+    const u=URL.createObjectURL(blob);const a=document.createElement('a');a.href=u;a.download=name;a.click();setTimeout(()=>URL.revokeObjectURL(u),2000);
+  }catch(e){fail(e)}finally{rel()}
+}
+let homeBadge=null,homeAt=0;
+function drawNav(v){
+  const sec=(SUBVIEW[v]||v);
+  $('nav').innerHTML=NAV.map(e=>{
+    if(e.sub){const its=e.sub.filter(([k])=>allowedView(k));if(!its.length)return'';
+      return `<div class="dd ${its.some(([k])=>k===sec)?'on':''}"><button onclick="this.parentNode.classList.toggle('open')">${e.n}</button><div class="menu">${its.map(([k,n])=>`<button class="${k===sec?'on':''}" onclick="go('${k}')">${n}</button>`).join('')}</div></div>`}
+    if(e.t){if(!allowedView('docs'))return'';return `<button class="it ${sec==='docs'&&docF.type===e.t?'on':''}" onclick="docTab('${e.t}')">${e.n}</button>`}
+    if(!allowedView(e.k))return'';return `<button class="it ${e.k===sec?'on':''}" onclick="go('${e.k}')">${e.n}</button>`;
+  }).join('');
+  // menu lateral (mesmas entradas e mesmas permissões)
+  const SI=(on,click,ic,n)=>`<button class="si-it ${on?'on':''}" onclick="${click}" ${on?'aria-current="page"':''}><span class="sic ${ic?'':'dot0'}">${ic||''}</span>${n}</button>`;
+  const top=NAV.filter(e=>!e.sub).map(e=>{
+    if(e.t)return allowedView('docs')?SI(sec==='docs'&&docF.type===e.t,`docTab('${e.t}')`,IC.doc,e.n):'';
+    return allowedView(e.k)?SI(e.k===sec,`go('${e.k}')`,e.k==='home'?IC.home:IC.cart,e.n):'';}).join('');
+  const groups=NAV.filter(e=>e.sub).map(e=>{const its=e.sub.filter(([k])=>allowedView(k));if(!its.length)return'';
+    return `<div class="sl">${e.n==='Configurações'?'Sistema':e.n}</div>`+its.map(([k,n])=>SI(k===sec,`go('${k}')`,'',n)).join('')}).join('');
+  $('sideNav').innerHTML=(top?'<div class="sl">Plataforma</div>'+top:'')+groups;
+}
+function docTab(t){Object.assign(docF,{type:t,status:'',q:'',page:0,customer_id:''});go('docs')}
+const QUICK=[['novo','Novo documento'],['caixa','Venda no caixa'],['clientes','Cliente'],['produtos','Produto ou serviço'],['compras','Compra a fornecedor']];
+async function drawTop(){
+  if(!me)return;
+  let a=0,l=0;
+  if(me.role!=='caixa'){try{if(!homeBadge||Date.now()-homeAt>30000){homeBadge=await api('/api/home');homeAt=Date.now()}a=homeBadge.pending_agt||0;l=(homeBadge.tasks||[]).filter(t=>t.view==='stock').length}catch(e){}}
+  const q=QUICK.filter(([k])=>allowedView(k));
+  $('out').innerHTML=`<span class="lic ${status.validated?'ok':''}" title="${status.validated?'Software validado pela AGT':'Sem número de validação da AGT'}">${status.validated?'Validado AGT':'Sem validação AGT'}</span>
+  ${q.length?`<div class="dd r"><button class="ic" title="Criar" onclick="this.parentNode.classList.toggle('open')">${IC.plus}</button><div class="menu">${q.map(([k,n])=>`<button onclick="go('${k}')">${n}</button>`).join('')}</div></div>`:''}
+  ${allowedView('docs')?`<button class="ic" title="Documentos por comunicar à AGT" onclick="docF.status='PENDING';docF.type='';docF.page=0;go('docs')">${IC.mail}${a?`<i class="bdg a">${a}</i>`:''}</button>`:''}
+  ${allowedView('stock')?`<button class="ic" title="Alertas de stock" onclick="go('stock')">${IC.bell}${l?`<i class="bdg">${l}</i>`:''}</button>`:''}
+  <button class="ic" title="Alternar entre menu lateral e menu superior" aria-label="Alternar menu" onclick="toggleLay()">${IC.menu}</button>
+  <button class="ic" title="Ajuda" onclick="go('ajuda')">${IC.help}</button>
+  <div class="usr"><b>${esc(me.username)}</b><span>${esc(ROLE_NAMES[me.role]||me.role)}</span></div>
+  <button onclick="logout()">Sair</button>`;
+}
+function drawFoot(){
+  $('sfoot').innerHTML=`<b style="color:var(--ink)">VGT</b> · versão ${esc(status.version||'')}<br><span class="pill ${status.validated?'ok':'amber'}">${status.validated?'Validado AGT':'Sem validação AGT'}</span><br><a style="color:#4db3f0;cursor:pointer" onclick="go('ajuda')">Centro de ajuda</a>`;
+  $('foot').innerHTML=`<span><a onclick="go('ajuda')">Centro de ajuda</a> · <a onclick="go('agt')">AGT e contingência</a></span>
+  <span class="c">${status.validated?'Software validado pela AGT':'Software sem número de validação da AGT: documentos sem validade fiscal'}</span><span>VGT · versão ${esc(status.version||'')}</span>`;
+}
+const SUBVIEW={ver:'docs',nc:'docs',recibo:'docs',debito:'docs',anular:'docs',ficha:'clientes',cliente:'clientes',produto:'produtos',fechocaixa:'caixa',compra:'compras'};
+let curView='';const sortSt={};
+const numOf=t=>{const x=t.replace(/[\s\u00a0\u202f]/g,'').replace(/Kz|%/g,'');return /^[−-]?[\d.,]+$/.test(x)?parseFloat(x.replace('−','-').replace(',','.')):NaN};
+function enhanceTables(root){
+  root=root||$('app');if(!root)return;
+  root.querySelectorAll('table.st').forEach(tb=>{
+    const rows=[...tb.querySelectorAll(':scope>tbody>tr,:scope>tr')],head=rows[0];if(!head)return;const body=rows.slice(1),ths=[...head.children];
+    ths.forEach((th,i)=>{if(!th.textContent.trim()||th.dataset.s)return;th.dataset.s='1';th.tabIndex=0;th.setAttribute('role','button');
+      const go2=()=>{const k=curView+'|'+th.textContent.trim(),dir=sortSt[k]==='asc'?'desc':'asc';Object.keys(sortSt).filter(x=>x.startsWith(curView+'|')).forEach(x=>delete sortSt[x]);sortSt[k]=dir;doSort(tb)};
+      th.onclick=go2;th.onkeydown=e=>{if(e.key==='Enter'||e.key===' '){e.preventDefault();go2()}}});
+    doSort(tb,true);
+    const old=tb.nextElementSibling;if(old&&old.classList.contains('cnt'))old.remove();
+    const tot=Number((tb.parentNode.dataset||{}).total||0),n=body.length;
+    if(n>=5||tot>n){const c=document.createElement('p');c.className='cnt';c.textContent=tot>n?`A mostrar ${n} de ${tot} registos`:`${n} registos`;tb.after(c)}
+  });
+}
+function doSort(tb,quiet){
+  const rows=[...tb.querySelectorAll(':scope>tbody>tr,:scope>tr')],head=rows[0],body=rows.slice(1),ths=[...head.children];
+  const key=Object.keys(sortSt).find(k=>k.startsWith(curView+'|')&&ths.some(t=>curView+'|'+t.textContent.trim()===k.replace(/ [▲▼]$/,'')));
+  ths.forEach(t=>t.removeAttribute('aria-sort'));if(!key)return;
+  const i=ths.findIndex(t=>curView+'|'+t.textContent.trim()===key),dir=sortSt[key]==='asc'?1:-1;
+  const val=r=>(r.children[i]?r.children[i].textContent:'').trim();
+  body.sort((a,b)=>{const x=val(a),y=val(b),nx=numOf(x),ny=numOf(y);return dir*((!isNaN(nx)&&!isNaN(ny))?nx-ny:x.localeCompare(y,'pt',{numeric:true,sensitivity:'base'}))});
+  const par=body[0]?body[0].parentNode:tb;body.forEach(r=>par.appendChild(r));ths[i].setAttribute('aria-sort',dir===1?'ascending':'descending');
+}
+async function go(v,arg){
+  curView=SUBVIEW[v]||v;
+  if(token){try{me=await api('/api/me');banner()}catch(e){}}
+  if(me&&!allowedView(SUBVIEW[v]||v)){v=me.role==='caixa'?'caixa':'home';arg=undefined}   // o servidor já recusa; aqui evita-se mostrar erros
+  homeAt=0;drawNav(SUBVIEW[v]||v);drawTop();
+  try{
+    [cache.customers,cache.products,cache.series]=await Promise.all([api('/api/customers'),api('/api/products'),api('/api/series')]);
+    const f=({home:vHome,docs:vDocs,novo:vNew,clientes:vClients,produtos:vProducts,series:vSeries,ver:vDoc,nc:vCredit,caixa:vPos,recibo:vReceipt,agt:vAgt,users:vUsers,empresas:vCompanies,copias:vBackups,debito:vDebit,anular:vAnnul,fecho:vClosing,relatorios:vReports,importar:vImport,empresa:vCompanyData,painel:vPanel,cliente:vClientEdit,ficha:vClientCard,produto:vProductEdit,saft:vSaft,stock:vStock,fornecedores:vSuppliers,compras:vPurchases,compra:vPurchase,ajuda:vHelp,fechocaixa:vCashClose,bancos:vBanks,avencas:vSubs,contacorrente:vStatement,logo:vCompanyData,extracto:vReports})[v];
+    await f(arg);enhanceTables();window.scrollTo(0,0);
+  }catch(e){if(!e.pt)console.error(e);$('app').innerHTML=`<div class="card"><p class="err">${esc(humanErr(e))}</p><div class="row"><button class="p" onclick="go('home')">Voltar ao Painel</button></div></div>`}
+}
+document.addEventListener('click',e=>{if(!e.target.closest('.dd'))document.querySelectorAll('.dd.open').forEach(x=>x.classList.remove('open'))});
+document.addEventListener('keydown',e=>{
+  if(!token||!me)return;
+  if(e.altKey&&!e.ctrlKey&&!e.metaKey){const k={i:'home',c:'caixa',n:'novo',d:'docs',k:'clientes',p:'produtos'}[e.key.toLowerCase()];if(k&&allowedView(k)){e.preventDefault();go(k)}}
+  else if((e.ctrlKey||e.metaKey)&&e.key.toLowerCase()==='s'&&$('d_type')){e.preventDefault();saveDraft()}
+  else if((e.ctrlKey||e.metaKey)&&e.key==='Enter'&&$('d_type')&&!document.querySelector('.ov')){e.preventDefault();issue()}
+  else if(e.key==='/'&&!['INPUT','TEXTAREA','SELECT'].includes(document.activeElement.tagName)){const el=$('f_q')||$('pos_q')||$('d_pq');if(el){e.preventDefault();el.focus()}}
+});
+
+let docFocus=false;
+const docF={q:'',type:'',status:'',start:'',end:'',customer_id:'',page:0};
+const PAGE=20;
+function spark(vals,w=90,h=34){
+  const mx=Math.max(1,...vals),pts=vals.map((v,i)=>`${(i/(Math.max(1,vals.length-1))*w).toFixed(1)},${(h-2-(v/mx)*(h-6)).toFixed(1)}`).join(' ');
+  return `<svg viewBox="0 0 ${w} ${h}" preserveAspectRatio="none"><polyline points="${pts}" fill="none" stroke="var(--k,var(--brand))" stroke-width="1.6"/></svg>`;
+}
+// curva suave (interpolação monótona: passa por todos os pontos e não «ultrapassa» valores, logo nunca fica abaixo de zero)
+function smoothPath(pts){
+  const n=pts.length;if(n<2)return pts.length?`M${pts[0][0]},${pts[0][1]}`:'';
+  const dx=[],m=[],t=new Array(n);
+  for(let i=0;i<n-1;i++){dx.push(pts[i+1][0]-pts[i][0]);m.push((pts[i+1][1]-pts[i][1])/dx[i])}
+  t[0]=m[0];t[n-1]=m[n-2];
+  for(let i=1;i<n-1;i++)t[i]=m[i-1]*m[i]<=0?0:(m[i-1]+m[i])/2;
+  for(let i=0;i<n-1;i++){if(m[i]===0){t[i]=t[i+1]=0;continue}const a=t[i]/m[i],b=t[i+1]/m[i],h=Math.hypot(a,b);if(h>3){t[i]=3*a/h*m[i];t[i+1]=3*b/h*m[i]}}
+  let d=`M${pts[0][0].toFixed(1)},${pts[0][1].toFixed(1)}`;
+  for(let i=0;i<n-1;i++){const k=dx[i]/3;d+=` C${(pts[i][0]+k).toFixed(1)},${(pts[i][1]+t[i]*k).toFixed(1)} ${(pts[i+1][0]-k).toFixed(1)},${(pts[i+1][1]-t[i+1]*k).toFixed(1)} ${pts[i+1][0].toFixed(1)},${pts[i+1][1].toFixed(1)}`}
+  return d;
+}
+function areaChart(series){
+  const W=720,H=230,L=46,B=26,T=10,vals=series.map(d=>Number(d.gross)),mx=Math.max(1,...vals)*1.12;
+  const x=i=>L+i*(W-L-10)/Math.max(1,series.length-1),y=v=>T+(H-T-B)*(1-v/mx);
+  const pts=vals.map((v,i)=>[x(i),y(v)]),curve=smoothPath(pts);
+  const grid=[0,.25,.5,.75,1].map(f=>`<line x1="${L}" x2="${W-10}" y1="${y(mx*f)}" y2="${y(mx*f)}" stroke="var(--line)" stroke-dasharray="${f?'3 4':''}"/><text x="${L-8}" y="${y(mx*f)+4}" text-anchor="end">${mx*f>=1000?Math.round(mx*f/1000)+' mil':Math.round(mx*f)}</text>`).join('');
+  const step=Math.ceil(series.length/7),lab=series.map((d,i)=>i%step===0?`<text x="${x(i)}" y="${H-8}" text-anchor="middle">${d.date.slice(8)}/${d.date.slice(5,7)}</text>`:'').join('');
+  return `<div class="ch"><svg viewBox="0 0 ${W} ${H}" style="width:100%;height:auto;display:block" role="img" aria-label="Vendas por dia"><defs><linearGradient id="ag" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#2aa0f0" stop-opacity=".42"/><stop offset="1" stop-color="#2aa0f0" stop-opacity="0"/></linearGradient></defs>${grid}<path d="${curve} L${x(vals.length-1).toFixed(1)},${y(0)} L${L},${y(0)} Z" fill="url(#ag)"/><path d="${curve}" fill="none" stroke="#4db3f0" stroke-width="2.2" stroke-linejoin="round" stroke-linecap="round"/>${lab}<line id="chv" y1="${T}" y2="${y(0)}" stroke="#e8edf8" stroke-width="1" style="display:none"/><circle id="chd" r="4.5" fill="#e8edf8" stroke="#0c111d" stroke-width="2" style="display:none"/></svg><div class="tip" id="cht"></div></div>`;
+}
+function chartHover(series){
+  const box=document.querySelector('#hc .ch');if(!box)return;const svg=box.querySelector('svg'),vb=svg.viewBox.baseVal,W=vb.width,H=vb.height,L=46,T=10,B=26;
+  const vals=series.map(d=>Number(d.gross)),mx=Math.max(1,...vals)*1.12,tip=$('cht'),v=$('chv'),d=$('chd');
+  const x=i=>L+i*(W-L-10)/Math.max(1,series.length-1),y=q=>T+(H-T-B)*(1-q/mx);
+  const hide=()=>{tip.style.display=v.style.display=d.style.display='none'};
+  svg.onmouseleave=hide;
+  svg.onmousemove=e=>{const r=svg.getBoundingClientRect(),px=(e.clientX-r.left)/r.width*W;let i=Math.round((px-L)/((W-L-10)/Math.max(1,series.length-1)));i=Math.max(0,Math.min(series.length-1,i));
+    v.setAttribute('x1',x(i));v.setAttribute('x2',x(i));d.setAttribute('cx',x(i));d.setAttribute('cy',y(vals[i]));v.style.display=d.style.display='';
+    const dt=series[i].date;tip.innerHTML=`${esc(dt.slice(8)+'/'+dt.slice(5,7)+'/'+dt.slice(0,4))}<b>${kz(vals[i])}</b>`;tip.style.display='block';
+    const tx=x(i)/W*r.width,tw=tip.offsetWidth;tip.style.left=Math.max(0,Math.min(r.width-tw,tx+12))+'px';tip.style.top=Math.max(0,y(vals[i])/H*r.height-46)+'px'};
+}
+function delta(cur,prev,label){
+  cur=Number(cur);prev=Number(prev);if(!(prev>0))return{pill:'',txt:`<span class="mut">${label}: sem dados para comparar</span>`};
+  const p=(cur-prev)/prev*100,up=p>=0;
+  return{pill:`<span class="dl ${up?'ok':'bad'}" title="${up?'Subiu':'Desceu'} ${Math.abs(p).toFixed(1).replace('.',',')} % ${label}">${up?'▲':'▼'} ${Math.abs(p).toFixed(1).replace('.',',')} %</span>`,txt:`<span class="mut">${label}</span>`};
+}
+let homeRange=14,homeData=null;
+function homeChart(n){homeRange=n;const sl=homeData.series30.slice(-n);$('hc').innerHTML=areaChart(sl);chartHover(sl);$('hct').textContent=kz(sl.reduce((a,d)=>a+Number(d.gross),0));document.querySelectorAll('#hseg button').forEach(b=>b.classList.toggle('on',Number(b.dataset.n)===n))}
+function bars(rows,lab,val){
+  if(!rows.length)return'<p class="mut">Sem vendas neste mês.</p>';
+  const mx=Math.max(...rows.map(r=>Math.abs(Number(r[val]))),1);
+  return rows.map(r=>`<div style="margin:7px 0"><div style="display:flex;justify-content:space-between;gap:8px"><span>${esc(r[lab])}</span><b>${kz(r[val])}</b></div><div style="height:6px;background:rgba(255,255,255,.08);border-radius:3px;margin-top:3px"><div style="height:6px;width:${Math.max(2,Math.abs(Number(r[val]))/mx*100)}%;background:var(--brand);border-radius:3px"></div></div></div>`).join('')}
+function monthlyTable(rows){
+  if(!rows.length)return'<p class="mut">Sem documentos este ano.</p>';
+  const MN=['Jan','Fev','Mar','Abr','Mai','Jun','Jul','Ago','Set','Out','Nov','Dez'],T=['FT','FR','FA','FG','ND','NC'].filter(t=>rows.some(r=>r[t]!==undefined));
+  return`<div style="overflow-x:auto"><table><tr><th>Mês</th>${T.map(t=>`<th class="n">${t}</th>`).join('')}<th class="n">Total</th></tr>${rows.map(r=>`<tr><td>${MN[Number(r.month.slice(5,7))-1]}</td>${T.map(t=>`<td class="n">${r[t]!==undefined?kz(r[t]):'-'}</td>`).join('')}<td class="n"><b>${kz(T.reduce((a,t)=>a+Number(r[t]||0),0))}</b></td></tr>`).join('')}</table></div>`}
+async function vHome(){
+  const h=await api('/api/home');homeData=h;
+  const open=h.checklist.filter(c=>!c.done);
+  h.series30=h.series30||[];h.activity=h.activity||[];h.tasks=h.tasks||[];h.recent=h.recent||[];h.checklist=h.checklist||[];
+  const d30=delta(h.sales30,h.sales30_prev,'vs 30 dias anteriores'),dm=delta(h.month.gross,h.month_prev&&h.month_prev.gross,'vs mês anterior');
+  $('app').innerHTML=`${open.length?`<div class="card"><h2>Primeiros passos</h2><p class="mut">Faltam ${open.length} de ${h.checklist.length} passos para começar a facturar.</p>${h.checklist.map(c=>`<div class="step ${c.done?'done':''}">${c.done?IC.check:'○'} ${c.done?esc(c.text):`<a href="#" onclick="go('${c.view}');return false">${esc(c.text)}</a>`}</div>`).join('')}</div>`:''}
+  <div class="kpis">
+    <div class="kpi"><div class="kh"><small>Vendas (30 dias)</small>${d30.pill}</div><b>${kz(h.sales30)}</b><span>${d30.txt} · hoje ${kz(h.today.gross)}</span></div>
+    <div class="kpi"><div class="kh"><small>Este mês</small>${dm.pill}</div><b>${kz(h.month.gross)}</b><span>${dm.txt} · ${h.month.documents} documento(s)</span></div>
+    <div class="kpi click" onclick="go('relatorios')"><div class="kh"><small>Facturas a receber</small></div><b>${kz(h.receivables_total)}</b><span>${h.receivables_customers} cliente(s) com valores pendentes</span></div>
+    <div class="kpi click" onclick="docF.status='PENDING';docF.page=0;go('docs')"><div class="kh"><small>Por comunicar à AGT</small>${h.pending_agt?'<span class="pill amber">A tratar</span>':'<span class="pill ok">Em dia</span>'}</div><b>${h.pending_agt}</b><span>${h.pending_agt?'Clique para ver':'Tudo comunicado'}</span></div>
+  </div>
+  <div class="mini"><div><i>${IC.box}</i><span><b>${h.products_active}</b><small>Produtos activos</small></span></div><div><i>${IC.users}</i><span><b>${h.customers_active}</b><small>Clientes activos</small></span></div><div><i>${IC.doc}</i><span><b>${h.month.documents}</b><small>Documentos do mês</small></span></div></div>
+  <div class="dash2"><div class="card"><div class="row" style="justify-content:space-between;align-items:center;margin:0 0 6px"><h2 style="margin:0">Vendas</h2><div class="seg" id="hseg">${[7,14,30].map(n=>`<button data-n="${n}" onclick="homeChart(${n})">${n}d</button>`).join('')}</div></div><div class="mut" style="margin-bottom:4px">Total: <b id="hct"></b></div><div id="hc"></div></div>
+  <div class="card"><h2>Actividade recente</h2>${h.activity.length?`<ul class="act">${h.activity.map(a=>`<li><span class="dot"></span><span style="flex:1">${esc(a.text)}<br><small class="mut">${esc(a.user)}</small></span><small class="mut">${esc(a.at.slice(8,10)+'/'+a.at.slice(5,7)+' '+a.at.slice(11,16))}</small></li>`).join('')}</ul>`:'<p class="mut">Sem actividade ainda.</p>'}</div></div>
+  <div class="dash2"><div class="card"><h2>Documentos recentes</h2>${h.recent.length?`<table><tr><th>Número</th><th>Cliente</th><th>Data</th><th class="n">Total</th><th>Estado</th></tr>${h.recent.map(d=>`<tr><td><button onclick="go('ver',${d.id})">${esc(d.document_no)}</button></td><td>${esc(d.customer_name)}</td><td style="white-space:nowrap">${esc(d.document_date)}</td><td class="n">${kz(d.gross_total)}</td><td>${stBadge(d)}</td></tr>`).join('')}</table>`:'<p class="mut">Ainda não há documentos.</p>'}</div>
+  <div class="card"><h2>Tarefas a ver</h2>${h.tasks.length?`<ul class="act">${h.tasks.map(t=>`<li style="cursor:pointer" onclick="go('${t.view}')"><span class="dot ${t.level}"></span><span>${esc(t.text)}</span></li>`).join('')}</ul>`:'<p class="mut">Nada pendente.</p>'}</div></div>
+  <div class="dash2"><div class="card"><h2>Top 5 produtos (mês)</h2>${bars(h.top_products||[],'description','net')}</div><div class="card"><h2>Top 5 clientes (mês)</h2>${bars(h.top_customers||[],'name','gross')}</div></div>
+  <div class="card"><h2>Facturação mensal por tipo de documento (${new Date().getFullYear()})</h2>${monthlyTable(h.monthly||[])}</div>`;
+  homeChart(homeRange);
+}
+function vSaft(){
+  const n=new Date(),y=n.getFullYear(),m=n.getMonth()+1;
+  $('app').innerHTML=`<div class="card"><h2>Exportar SAF-T (AO)</h2><p class="mut">Ficheiro XML de facturação do mês escolhido, gerado a partir dos documentos já emitidos (facturas, notas, recibos). Os orçamentos, proformas e guias que não têm valor fiscal ficam de fora.</p>
+  <div class="grid"><label>Ano<input id="s_y" type="number" value="${y}" min="2020" max="2100"></label><label>Mês<select id="s_m">${['Janeiro','Fevereiro','Março','Abril','Maio','Junho','Julho','Agosto','Setembro','Outubro','Novembro','Dezembro'].map((x,i)=>`<option value="${i+1}" ${i+1===m?'selected':''}>${x}</option>`).join('')}</select></label></div>
+  <div class="row"><button class="p" onclick="saftGo()">Descarregar SAF-T</button><button onclick="saftCheck()">Validar contra o XSD</button></div><div class="err" id="msg"></div><div id="saft_res"></div>
+  <div class="warn" style="margin-top:14px">O botão «Validar» compara o ficheiro com o esquema (XSD) de Angola versão 1.01_01, obtido de um repositório público que o indica como oficial; <b>confirme na AGT que é a versão em vigor</b>. Enquanto o programa não tiver número de validação da AGT, o ficheiro não serve como ficheiro fiscal definitivo.</div></div>`;
+}
+function saftGo(){const y=$('s_y').value,m=$('s_m').value;download('/api/saft?year='+y+'&month='+m,'SAFT-AO_'+y+'-'+String(m).padStart(2,'0')+'.xml')}
+async function saftCheck(){const y=$('s_y').value,m=$('s_m').value;$('saft_res').innerHTML='<p class="mut">A validar…</p>';
+  try{const r=await api('/api/saft/validar?year='+y+'&month='+m);
+  $('saft_res').innerHTML=r.ok===true?`<p style="color:var(--ok)"><b>${IC.check} Válido</b> face ao XSD ${esc(r.schema)}.</p>`:`<p style="color:var(--bad)"><b>${r.ok===null?'Não foi possível validar':'Não cumpre o XSD'}</b></p><ul>${r.errors.map(e=>`<li>${esc(e)}</li>`).join('')}</ul>`}catch(e){fail(e)}}
+const sel=new Set();let docPageIds=[];
+function selTog(id,on){on?sel.add(id):sel.delete(id);selDraw()}
+function selAll(on){docPageIds.forEach(i=>on?sel.add(i):sel.delete(i));document.querySelectorAll('.rowsel').forEach(c=>c.checked=on);selDraw()}
+function selClear(){sel.clear();document.querySelectorAll('.rowsel').forEach(c=>c.checked=false);selDraw()}
+function selDraw(){const b=$('selbar');if(!b)return;const n=sel.size;b.hidden=!n;b.querySelector('b').textContent=n+(n===1?' documento seleccionado':' documentos seleccionados');
+  const a=$('sel_all');if(a){const k=docPageIds.filter(i=>sel.has(i)).length;a.checked=k>0&&k===docPageIds.length;a.indeterminate=k>0&&k<docPageIds.length}}
+function selPdf(){if(!sel.size)return;if(sel.size>50)return fail(perr('Seleccionou '+sel.size+' documentos e o máximo de cada vez é 50. Reduza a selecção e repita.'));download('/api/documents/batch/pdf','documentos-'+sel.size+'.zip',{method:'POST',body:JSON.stringify({ids:[...sel]})})}
+async function vDocs(){
+  const p=new URLSearchParams({limit:PAGE,offset:docF.page*PAGE});
+  for(const k of ['q','type','status','start','end','customer_id'])if(docF[k])p.set(k,docF[k]);
+  const r=await api('/api/documents/search?'+p);
+  const pages=Math.max(1,Math.ceil(r.total/PAGE));docPageIds=r.items.map(x=>x.id);
+  $('app').innerHTML=`<div class="card"><h2>Documentos emitidos</h2>
+  <div class="grid">${field('f_q','Pesquisar (número, cliente ou NIF)','text',docF.q)}
+  <label>Tipo<select id="f_type"><option value="">Todos</option>${Object.entries(TN).map(([k,n])=>`<option value="${k}" ${docF.type===k?'selected':''}>${n}</option>`).join('')}</select></label>
+  <label>Estado<select id="f_status"><option value="">Todos</option>${[['PENDING','Por comunicar'],['VALID','Validado'],['INVALID','Rejeitado pela AGT'],['PENALTY','Validado com penalização'],['NOT_APPLICABLE','Sem valor fiscal'],['ANNULLED','Anulado']].map(([k,n])=>`<option value="${k}" ${docF.status===k?'selected':''}>${n}</option>`).join('')}</select></label>
+  ${field('f_start','De','date',docF.start)}${field('f_end','Até','date',docF.end)}</div>
+  ${docF.customer_id?`<p class="mut">Filtrado por um cliente. <a href="#" onclick="docF.customer_id='';docF.page=0;go('docs');return false">Remover filtro</a></p>`:''}
+  <div class="row"><button class="p" onclick="docSearch()">Pesquisar</button><button onclick="Object.assign(docF,{q:'',type:'',status:'',start:'',end:'',customer_id:'',page:0});go('docs')">Limpar</button></div></div>
+  <div class="card">${r.items.length?`<table><tr><th><input type="checkbox" id="sel_all" aria-label="Seleccionar todos os documentos desta página" onchange="selAll(this.checked)"></th><th>Tipo</th><th>Número</th><th>Data</th><th>Cliente</th><th class="n">Total</th><th class="n">Saldo</th><th>Estado</th></tr>${r.items.map(x=>`<tr><td><input type="checkbox" class="rowsel" aria-label="Seleccionar ${esc(x.document_no)}" ${sel.has(x.id)?'checked':''} onchange="selTog(${x.id},this.checked)"></td><td>${esc(TN[x.document_type]||x.document_type)}</td><td><button onclick="go('ver',${x.id})">${esc(x.document_no)}</button></td><td>${x.document_date}</td><td>${esc(x.customer_name)}</td><td class="n">${kz(x.gross_total)}</td><td class="n">${['FT','ND','FA','FG'].includes(x.document_type)&&!x.annulled_at?kz(x.balance):''}</td><td>${stBadge(x)}</td></tr>`).join('')}</table>
+  <div class="selbar" id="selbar" hidden><b></b><button class="p" onclick="selPdf()">Descarregar PDF (ZIP)</button><button onclick="selClear()">Limpar selecção</button></div>
+  <div class="row" style="align-items:center"><button ${docF.page<=0?'disabled':''} onclick="docF.page--;go('docs')">‹ Anterior</button><span class="mut">Página ${docF.page+1} de ${pages} · ${r.total} documento(s)</span><button ${docF.page+1>=pages?'disabled':''} onclick="docF.page++;go('docs')">Seguinte ›</button></div>`
+  :`<p class="mut">${r.total===0&&Object.entries(docF).some(([k,v])=>k!=='page'&&v)?'Nenhum documento corresponde aos filtros.':'Ainda não há documentos. Crie uma série, um cliente e um produto e emita o primeiro.'}</p>${r.total===0&&!Object.entries(docF).some(([k,v])=>k!=='page'&&v)&&allowedView('novo')?'<div class="row"><button class="p" onclick="go(\'novo\')">Novo documento</button></div>':''}`}</div>`;
+  ['f_q','f_start','f_end'].forEach(i=>$(i).onkeydown=e=>{if(e.key==='Enter')docSearch()});
+  let tmr;$('f_q').oninput=()=>{clearTimeout(tmr);tmr=setTimeout(()=>{docFocus=true;docSearch()},450)};
+  selDraw();
+  if(docFocus){docFocus=false;const q=$('f_q');q.focus();q.setSelectionRange(q.value.length,q.value.length)}
+}
+function docSearch(){sel.clear();Object.assign(docF,{q:$('f_q').value.trim(),type:$('f_type').value,status:$('f_status').value,start:$('f_start').value,end:$('f_end').value,page:0});go('docs')}
+
+/* ---------- novo documento ---------- */
+let draftId=null;
+function fillSelect(id,items,label,q,keep){
+  const el=$(id),cur=keep??el.value;q=(q||'').toLowerCase();
+  el.innerHTML=(id==='d_cli'?'<option value="">Consumidor final</option>':'')+items.filter(x=>!q||label(x).toLowerCase().includes(q)).slice(0,200).map(x=>`<option value="${x.id}">${esc(label(x))}</option>`).join('');
+  if([...el.options].some(o=>o.value==cur))el.value=cur;
+}
+const prodLabel=p=>`${p.description} · ${kz(p.price)} · IVA ${Number(p.tax_percentage)}%${p.track_stock?` · stock ${Number(p.on_hand)}`:''}`;
+async function vNew(arg){
+  draft=[];draftId=null;arg=arg||{};
+  const drafts=await api('/api/drafts');
+  const INFO=`  <div class="grid">
+  <label>Tipo<select id="d_type" onchange="typeChange(this.value)"><option value="FT">Factura</option><option value="FR">Factura/Recibo</option><option value="FA">Factura de Adiantamento</option><option value="FG">Factura Global (período)</option><option value="OR">Orçamento (sem valor fiscal)</option><option value="PP">Factura Proforma (sem valor fiscal)</option><option value="GT">Guia de Transporte</option></select></label>
+  <div><label>Cliente (escreva para procurar)<input id="d_cq" autocomplete="off" oninput="fillSelect('d_cli',cache.customers,c=>c.name+' ('+c.tax_id+')',this.value)"></label><select id="d_cli" style="margin-top:4px"></select></div>
+  <details class="more" id="d_more"><summary>Mais opções: retenção, condições de pagamento e observações</summary>
+  <label>Retenção na fonte (serviços)<select id="d_ret" onchange="drawDraft()"><option value="0">Sem retenção</option><option value="6.5">6,5% (geral)</option><option value="15">15% (entidade sem sede em Angola)</option></select></label></div>
+  <label>Condições de pagamento (facturas e notas de débito)<select id="d_terms"><option value="">Não indicar</option><option value="0">Pronto pagamento</option><option value="15">15 dias</option><option value="30">30 dias</option><option value="45">45 dias</option><option value="60">60 dias</option><option value="90">90 dias</option></select></label>
+  <label>Observações (aparecem impressas no documento)<input id="d_notes" maxlength="300" placeholder="ex.: Pagamento referente ao mês de Julho/2026"></label></details>
+  <div class="grid" id="fg" style="display:none"><label>Início do período<input id="d_ps" type="date"></label><label>Fim do período (máx. 1 mês)<input id="d_pe" type="date"></label><label>Documentos de suporte (guias, folhas de serviço)<input id="d_sd" maxlength="150"></label></div>
+  <div class="grid" id="pay" style="display:none"><label>Forma de pagamento<select id="d_pay">${PAY.map(([k,n])=>`<option value="${k}">${n}</option>`).join('')}</select></label></div>
+  <div class="grid" id="gt" style="display:none">${field('d_or','Local de origem')}${field('d_dest','Local de destino')}${field('d_mat','Matrícula da viatura')}</div>`;
+  $('app').innerHTML=`<div class="two"><div class="card"><h2>Novo documento</h2>
+  ${drafts.length?`<p class="mut">Rascunhos: ${drafts.map(d=>`<a href="#" onclick="go('novo',{draft:${d.id}});return false">${esc(d.title)}</a> <a href="#" title="Apagar" onclick="delDraft(${d.id});return false">${IC.x}</a>`).join(' · ')}</p>`:''}
+  <h2>Itens</h2><div class="grid">
+  <div><label>Produto ou serviço (nome, código ou código de barras; Enter adiciona)<input id="d_pq" autocomplete="off"></label><select id="d_prod" style="margin-top:4px"></select></div>
+  ${field('d_qty','Quantidade','number','1')}${field('d_disc','Desconto (Kz)','number','0')}</div>
+  <div class="row"><button onclick="addLine()">Adicionar linha</button></div><div id="draft"></div><div class="err" id="msg"></div></div>
+  <div class="card"><h2>Informações do documento</h2>${INFO}</div></div>`;
+  fillSelect('d_cli',cache.customers,c=>c.name+' ('+c.tax_id+')','');fillSelect('d_prod',cache.products.filter(p=>p.active!==false),prodLabel,'');
+  $('d_pq').oninput=e=>fillSelect('d_prod',cache.products.filter(p=>p.active!==false),prodLabel,e.target.value);
+  $('d_pq').onkeydown=e=>{if(e.key==='Enter'){e.preventDefault();const q=e.target.value.trim().toLowerCase();const p=cache.products.find(x=>x.code.toLowerCase()===q||(x.barcode&&x.barcode===q));if(p)$('d_prod').value=p.id;addLine();e.target.value='';fillSelect('d_prod',cache.products.filter(p=>p.active!==false),prodLabel,'');e.target.focus()}};
+  if(arg.cust)$('d_cli').value=arg.cust;
+  if(arg.draft){const d=await api('/api/drafts/'+arg.draft);draftId=d.id;applyState(d.payload)}
+  if(arg.dup){const {document:o,lines}=await api('/api/documents/'+arg.dup);
+    applyState({type:['RC','NC'].includes(o.document_type)?'FT':o.document_type,customer_id:o.customer_id,items:lines.map(l=>{const p=cache.products.find(x=>x.code===l.product_code);return p?{product_id:p.id,quantity:String(Number(l.quantity)),discount:String(Number(l.discount))}:null}).filter(Boolean)})}
+  drawDraft();
+  ['d_qty','d_disc'].forEach(i=>{$(i).type='text';$(i).inputMode='decimal'});['d_ps','d_pe','d_or','d_dest'].forEach(i=>{const el=$(i);if(el){el.addEventListener('input',()=>drawDraft());el.addEventListener('change',()=>drawDraft())}});
+  $('d_qty').onkeydown=e=>{if(e.key==='Enter'){e.preventDefault();addLine()}};$('d_disc').onkeydown=$('d_qty').onkeydown;
+  if(arg.draft||arg.dup)$('d_more').open=true;else setTimeout(()=>{const f=$('d_cq');if(f)f.focus()},0);
+}
+function typeChange(t){setTimeout(()=>{if($('draft'))drawDraft()},0);$('fg').style.display=t==='FG'?'grid':'none';$('pay').style.display=t==='FR'?'grid':'none';$('gt').style.display=t==='GT'?'grid':'none'}
+function curState(){return {type:$('d_type').value,customer_id:$('d_cli').value||null,ret:$('d_ret').value,pay:$('d_pay').value,ps:$('d_ps').value,pe:$('d_pe').value,sd:$('d_sd').value,terms:$('d_terms').value,notes:$('d_notes').value,origem:$('d_or').value,destino:$('d_dest').value,mat:$('d_mat').value,items:draft.map(l=>({product_id:l.product_id,quantity:l.quantity,discount:l.discount}))}}
+function applyState(s){
+  $('d_type').value=s.type||'FT';typeChange($('d_type').value);if(s.customer_id)$('d_cli').value=s.customer_id;
+  if(s.ret)$('d_ret').value=s.ret;if(s.pay)$('d_pay').value=s.pay;$('d_ps').value=s.ps||'';$('d_pe').value=s.pe||'';$('d_sd').value=s.sd||'';$('d_notes').value=s.notes||'';$('d_terms').value=s.terms||'';$('d_or').value=s.origem||'';$('d_dest').value=s.destino||'';$('d_mat').value=s.mat||'';
+  draft=(s.items||[]).map(i=>({...i,p:cache.products.find(x=>x.id==i.product_id)})).filter(l=>l.p);
+}
+async function saveDraft(){
+  const t=await askText('Guardar rascunho','Dê um nome ao rascunho para o reconhecer depois.','Guardar rascunho');if(!t)return;
+  try{const r=await api('/api/drafts',{method:'POST',body:{title:t,payload:curState(),id:draftId}});draftId=r.id;$('msg').style.color='var(--ok)';$('msg').textContent='Rascunho guardado.'}catch(e){fail(e)}
+}
+async function delDraft(id){if(!await ask('Apagar rascunho','Este rascunho será apagado e não poderá ser recuperado.','Apagar rascunho',true))return;await api('/api/drafts/'+id,{method:'DELETE'});go('novo')}
+function addLine(){
+  const p=cache.products.find(x=>x.id==$('d_prod').value);if(!p)return fail(perr('Ainda não escolheu o produto. Escreva o nome ou o código na caixa «Produto» e escolha um da lista; se não existir, crie-o primeiro em Produtos.'));
+  const q=num($('d_qty').value);if(!(q>0)){$('d_qty').focus();return fail(perr('A quantidade tem de ser um número maior que zero. Escreva, por exemplo, 1 ou 2,5.'))}
+  const dc=$('d_disc').value.trim()===''?0:num($('d_disc').value);if(!(dc>=0)){$('d_disc').focus();return fail(perr('O desconto tem de ser um valor em Kz igual ou maior que zero. Escreva 0 se não houver desconto.'))}
+  draft.push({product_id:p.id,quantity:String(q),discount:String(dc),p});$('msg').textContent='';drawDraft();$('d_qty').value='1';$('d_disc').value='0';const pq=$('d_pq');if(pq){pq.value='';fillSelect('d_prod',cache.products.filter(p=>p.active!==false),prodLabel,'');pq.focus()}
+}
+function missing(){const t=$('d_type')?.value,m=[];
+  if(t==='FG'){if(!$('d_ps').value)m.push('o início do período');if(!$('d_pe').value)m.push('o fim do período')}
+  if(t==='GT'){if(!$('d_or').value.trim())m.push('o local de origem');if(!$('d_dest').value.trim())m.push('o local de destino')}
+  return m}
+function drawDraft(){
+  const miss=missing();
+  const ret=Number($('d_ret')?.value||0),geral=!me.vat_regime||me.vat_regime==='GERAL';
+  let net=0,tax=0,svc=0;
+  const rows=draft.map((l,i)=>{const b=Math.max(0,l.p.price*l.quantity-l.discount);net+=b;if(geral)tax+=Math.ceil(b*l.p.tax_percentage-1e-9)/100;if(l.p.kind==='S')svc+=b;
+    return `<tr><td>${esc(l.p.description)}</td><td class="n">${l.quantity}</td><td class="n">${kz(l.p.price)}</td><td class="n">${kz(l.discount)}</td><td class="n">${geral?Number(l.p.tax_percentage)+'%':'—'}</td><td class="n">${kz(b)}</td><td><button onclick="draft.splice(${i},1);drawDraft()">Retirar</button></td></tr>`}).join('');
+  $('draft').innerHTML=draft.length?`<table><tr><th>Descrição</th><th class="n">Qtd.</th><th class="n">Preço</th><th class="n">Desconto</th><th class="n">IVA</th><th class="n">Valor</th><th></th></tr>${rows}</table>
+  ${geral?'':`<p class="need">${regName(me.vat_regime)}: este documento sai sem IVA e com a menção «IVA — ${me.vat_regime==='EXCLUSAO'?'Regime de Exclusão':'Regime Simplificado'}».</p>`}<p class="n mut">Valores estimados; o servidor faz o cálculo oficial.<br>Sem IVA ${kz(net)} · IVA ${kz(tax)} · <b>Total ${kz(net+tax)}</b>${ret?` · Retenção -${kz(svc*ret/100)}`:''}</p>
+  <div class="row"><button class="p" onclick="issue()" ${miss.length?'disabled aria-describedby="need"':''}>Emitir documento</button><button onclick="saveDraft()">Guardar rascunho</button></div>${miss.length?`<p class="need" id="need">Para emitir falta indicar ${miss.join(' e ')}. Pode guardar já como rascunho.</p>`:''}`:'';
+}
+async function issue(){
+  const mm=missing();if(mm.length)return fail(perr('Para emitir falta indicar '+mm.join(' e ')+'.'));
+  const btn=clicked(),t=$('d_type').value,fiscal=!['OR','PP','GT'].includes(t);
+  if(!await ask('Emitir documento',fiscal?'Depois de emitido, o documento não pode ser alterado nem apagado.':'Emitir este documento?','Emitir documento'))return;
+  const rel=lock(btn,'A emitir…');if(!rel)return;
+  try{const r=await api('/api/documents',{method:'POST',body:{document_type:t,customer_id:$('d_cli').value?Number($('d_cli').value):null,withholding_rate:$('d_ret').value,period_start:$('d_ps').value||null,period_end:$('d_pe').value||null,support_docs:$('d_sd').value||null,notes:$('d_notes').value||null,payment_days:$('d_terms').value===''?null:Number($('d_terms').value),payment_method:t==='FR'?$('d_pay').value:null,transport:t==='GT'?{origem:$('d_or').value,destino:$('d_dest').value,matricula:$('d_mat').value}:null,items:draft.map(l=>({product_id:l.product_id,quantity:l.quantity,discount:l.discount}))}});
+    if(r.warning)alert('Atenção: '+r.warning);if((r.stock_warnings||[]).length)alert(r.stock_warnings.join('\n'));
+    if(draftId){try{await api('/api/drafts/'+draftId,{method:'DELETE'})}catch(e){}}
+    go('ver',r.id)}catch(e){fail(e)}finally{rel()}
+}
+
+async function vDoc(id){
+  const {document:d,lines}=await api('/api/documents/'+id);
+  const isWork=['OR','PP','GT'].includes(d.document_type);
+  const canRC=['FT','ND','FA','FG'].includes(d.document_type)&&Number(d.balance)>0.004&&!d.annulled_at;
+  const canNC=['FT','FR','FA','FG'].includes(d.document_type)&&lines.some(l=>Number(l.quantity)-Number(l.credited)>1e-9);
+  $('app').innerHTML=`<div class="card"><h2>${esc(TN[d.document_type]||d.document_type)} · ${esc(d.document_no)}</h2>
+  ${d.annulled_at?`<div class="warn">ANULADO em ${esc(d.annulled_at.slice(0,10))}: ${esc(d.annulled_reason)}</div>`:''}
+  ${d.document_type==='FG'?`<p><b>${esc(d.reason)}</b></p>`:''}
+  <p>Data ${esc(d.document_date.split('-').reverse().join('/'))} (registo ${esc(d.system_entry_date.slice(8,10)+'/'+d.system_entry_date.slice(5,7)+'/'+d.system_entry_date.slice(0,4)+' '+d.system_entry_date.slice(11,16))})${d.due_date?`<br>Condições: ${esc(d.payment_terms)} · Vencimento: <b>${d.due_date}</b>${Number(d.balance)>0.004&&!d.annulled_at&&d.due_date<new Date().toISOString().slice(0,10)?' <span class="pill bad">Vencida</span>':''}`:''}<br>Cliente: <b>${esc(d.customer_name)}</b> · NIF ${esc(d.customer_tax_id)}</p>
+  ${d.document_type==='RC'?`<p>Pagamento da factura <b>${esc(d.reference_no)}</b> · ${esc(d.reason)}</p>`:`<table><tr><th>Descrição</th><th class="n">Qtd.</th><th class="n">Preço</th><th class="n">Desconto</th><th class="n">IVA</th><th class="n">Valor</th></tr>
+  ${lines.map(l=>`<tr><td>${esc(l.description)}${Number(l.tax_percentage)===0?`<br><small>${esc(l.tax_exemption_code)}${REGMEN[l.tax_exemption_code]?' · '+REGMEN[l.tax_exemption_code]:''}</small>`:''}</td><td class="n">${Number(l.quantity)}</td><td class="n">${kz(l.unit_price)}</td><td class="n">${kz(l.discount)}</td><td class="n">${Number(l.tax_percentage)}%</td><td class="n">${kz(l.net_amount)}</td></tr>`).join('')}</table>`}
+  <p class="n">Sem IVA ${kz(d.net_total)}<br>IVA ${kz(d.tax_payable)}<br><b>Total ${kz(d.gross_total)}</b>${Number(d.withholding_total)>0?`<br>Retenção -${kz(d.withholding_total)}`:''}${['FT','ND','FA','FG'].includes(d.document_type)?`<br>Saldo em aberto: <b>${kz(d.balance)}</b>`:''}</p>
+  <div class="row"><button class="p" onclick="printDoc(${d.id})">Imprimir</button><button onclick="download('/api/documents/${d.id}/pdf','${esc(d.document_no).replace(/[\/ ]/g,'-')}.pdf')">PDF</button>${canRC?`<button onclick="go('recibo',${d.id})">Receber (recibo)</button>`:''}${canNC&&!d.annulled_at?`<button onclick="go('nc',${d.id})">Nota de crédito</button><button onclick="go('debito',${d.id})">Nota de débito</button>`:''}${(['FT','FR','ND','FA','FG'].includes(d.document_type)&&!d.annulled_at&&me.role==='admin')?`<button onclick="go('anular',${d.id})">Anular</button>`:''}${isWork?`<button class="p" onclick="convertDoc(${d.id},'FT')">Converter em factura</button><button onclick="convertDoc(${d.id},'FR')">Converter em factura/recibo</button>`:''}${['RC','NC'].includes(d.document_type)?'':`<button onclick="go('novo',{dup:${d.id}})">Duplicar</button>`}<button onclick="emailDoc(${d.id})">Enviar por e-mail</button><button onclick="go('docs')">Voltar</button></div>
+  ${isWork?'<p class="mut">Documento sem valor fiscal: não é comunicado à AGT.</p>':''}
+  <p>${stBadge(d)}</p>
+  ${isWork?'':`<details><summary class="mut" style="cursor:pointer">Dados técnicos para a AGT</summary><p class="mut">Hash (impressão): <code>${esc(d.hash_control)}</code></p><pre>${esc(JSON.stringify(d.payload,null,2))}</pre></details>`}</div>`;
+  if(!canEdit())document.querySelectorAll('#app .row button').forEach(b=>{if(!/Imprimir|PDF|Voltar/.test(b.textContent))b.remove()});
+}
+async function convertDoc(id,t){
+  const btn=clicked();
+  if(!await ask('Converter em '+(t==='FT'?'factura':'factura/recibo'),'Vai ser emitida uma '+(t==='FT'?'factura':'factura/recibo')+' com as mesmas linhas. O documento emitido não poderá ser alterado nem apagado.','Emitir '+(t==='FT'?'factura':'factura/recibo')))return;
+  const rel=lock(btn,'A emitir…');if(!rel)return;
+  try{const r=await api(`/api/documents/${id}/convert`,{method:'POST',body:{target_type:t,payment_method:t==='FR'?'NU':null}});if(r.stock_warnings&&r.stock_warnings.length)alert('Atenção ao stock:\n'+r.stock_warnings.join('\n'));go('ver',r.id)}catch(e){fail(e)}finally{rel()}
+}
+async function emailDoc(id){
+  const btn=clicked();
+  try{const st=await api('/api/email/status');if(!st.configured)return alert('O envio por e-mail não está configurado neste servidor (SMTP_HOST e SMTP_FROM).');
+    const to=await askText('Enviar por e-mail','Para que endereço de e-mail quer enviar o PDF?','Enviar','email');if(!to)return;const rel=lock(btn,'A enviar…');if(!rel)return;try{await api(`/api/documents/${id}/email`,{method:'POST',body:{to}});toast('E-mail enviado para '+to+'.')}finally{rel()}}catch(e){fail(e)}
+}
+async function printDoc(id,fmt='a4'){
+  try{const html=await api(`/api/documents/${id}/print?format=${fmt}`);
+    const no=((html.match(/<title>([^<]*)<\/title>/)||[])[1]||('documento-'+id)).replace(/&amp;/g,'&');
+    const o=document.createElement('div');o.id='pv';o.style.cssText='position:fixed;inset:0;z-index:100;background:rgba(0,0,0,.78);display:flex;flex-direction:column';
+    o.innerHTML=`<div style="display:flex;gap:8px;align-items:center;padding:10px 14px;background:#0b1220;border-bottom:1px solid var(--brand)"><b style="flex:1">${esc(no)}</b><button class="p" id="pv_pdf">Guardar PDF</button><button id="pv_close">Fechar</button></div><iframe id="pv_if" style="flex:1;border:0;background:#fff"></iframe>`;
+    document.body.appendChild(o);$('pv_if').srcdoc=html;
+    $('pv_close').onclick=()=>o.remove();$('pv_pdf').onclick=()=>download(`/api/documents/${id}/pdf`,no.replace(/[\/\\:*?"<>|\s]+/g,'_')+'.pdf');
+    document.addEventListener('keydown',function k(e){if(e.key==='Escape'){o.remove();document.removeEventListener('keydown',k)}});
+  }catch(e){fail(e)}
+}
+async function vCredit(id){
+  const {document:d,lines}=await api('/api/documents/'+id);
+  $('app').innerHTML=`<div class="card"><h2>Nota de crédito sobre ${esc(d.document_no)}</h2>
+  <table><tr><th>Descrição</th><th class="n">Ainda creditável</th><th>Quantidade a creditar</th></tr>
+  ${lines.map(l=>`<tr><td>${esc(l.description)}</td><td class="n">${Number(l.quantity)-Number(l.credited)}</td><td><input class="cq" data-line="${l.id}" type="number" min="0" step="0.01" value="0"></td></tr>`).join('')}</table>
+  <label>Tipo<select id="nc_kind"><option value="rectificação">Rectificação</option><option value="anulação">Anulação</option></select></label>
+  <label>Motivo (máx. 50 caracteres; a expressão é acrescentada)<input id="nc_why" maxlength="50"></label>
+  ${lines.some(l=>{const p=cache.products.find(x=>x.code===l.product_code);return p&&p.track_stock})?'<label style="display:flex;gap:8px;align-items:center;margin-top:8px"><input type="checkbox" id="nc_stock" style="width:auto"> Repor as quantidades creditadas no stock (mercadoria devolvida)</label>':''}
+  <label>Devolveu dinheiro/valor ao cliente? (entra no fecho de caixa)<select id="nc_refund"><option value="">Não (fica em crédito / conta)</option>${PAY.map(p=>`<option value="${p[0]}">${esc(p[1])}</option>`).join('')}</select></label>
+  <div class="row"><button class="p" onclick="doCredit(${d.id})">Emitir nota de crédito</button><button onclick="go('ver',${d.id})">Cancelar</button></div><div class="err" id="msg"></div></div>`;
+}
+async function doCredit(id){
+  const items=[...document.querySelectorAll('.cq')].filter(e=>Number(e.value)>0).map(e=>({line_id:Number(e.dataset.line),quantity:e.value}));
+  if(!items.length)return fail(perr('Indique pelo menos uma quantidade.'));
+  const btn=clicked();
+  if(!await ask('Emitir nota de crédito','Depois de emitida, a nota de crédito não pode ser alterada nem apagada.','Emitir nota de crédito'))return;
+  const rel=lock(btn,'A emitir…');if(!rel)return;
+  try{const r=await api('/api/documents',{method:'POST',body:{document_type:'NC',nc_kind:$('nc_kind').value,reference_document_id:id,reason:$('nc_why').value,return_stock:!!($('nc_stock')&&$('nc_stock').checked),refund_method:$('nc_refund').value||null,items}});go('ver',r.id)}catch(e){fail(e)}finally{rel()}
+}
+/* ---------- caixa ---------- */
+let cart=[],posQ='',posPay='NU',posDisc=0,posCash=null;
+async function vPos(){
+  posCash=await api('/api/cash/current');
+  if(!posCash.session){
+    $('app').innerHTML=`<div class="card" style="max-width:460px"><h2>Abrir caixa</h2><p class="mut">Indique o dinheiro que já está na gaveta (fundo de maneio). No fim do dia fecha a caixa e o programa mostra a diferença.</p>
+    ${field('cx_fl','Fundo de maneio (Kz)','number','0')}<div class="row"><button class="p" onclick="cashOpen()">Abrir caixa</button></div><div class="err" id="msg"></div></div>`;
+    return;
+  }
+  const hasFR=cache.series.some(x=>x.document_type==='FR'&&x.active);
+  const sm=posCash.summary;
+  $('app').innerHTML=`<div class="card"><div class="row" style="margin:0;align-items:center;justify-content:space-between"><div><h2 style="margin:0">Caixa</h2><span class="mut">Aberta às ${esc(posCash.session.opened_at.slice(11,16))} · ${sm.documents} venda(s) · ${kz(sm.total)}</span></div><button onclick="go('fechocaixa')">Fechar caixa</button></div>
+  ${hasFR?'':'<p class="err">Crie primeiro uma série de FR (Séries).</p>'}
+  <div class="grid" style="margin-top:10px"><label>Código, código de barras ou nome (Enter adiciona)<input id="pos_q" autocomplete="off" value="${esc(posQ)}"></label>
+  <div><label>Cliente</label><div class="row" style="margin:0;flex-wrap:nowrap"><select id="pos_cli"><option value="">Consumidor final</option>${cache.customers.map(c=>`<option value="${c.id}">${esc(c.name)}</option>`).join('')}</select><button title="Novo cliente" onclick="posNewCustomer()">+</button></div></div></div>
+  <div id="pos_prods" class="row" style="flex-wrap:wrap"></div></div>
+  <div class="card"><h2>Venda</h2><div id="pos_cart"></div>
+  <div class="grid" style="max-width:520px"><label>Desconto na venda (%)<input id="pos_disc" type="number" min="0" max="100" step="0.5" value="${posDisc}" oninput="posDisc=Math.min(100,Math.max(0,Number(this.value)||0));posDraw()"></label>
+  <label id="pos_recv_l">Valor recebido (Kz)<input id="pos_recv" type="number" min="0" step="0.01" oninput="posDraw()"></label></div>
+  <div class="row" id="pos_pay">${[['NU','Numerário'],['MB','Multicaixa'],['TB','Transferência'],['CD','Cartão']].map(([k,n])=>`<button data-m="${k}" onclick="posPay='${k}';posDraw()">${n}</button>`).join('')}</div>
+  <div class="row"><button class="p" id="pos_go" onclick="posCharge()" style="font-size:18px;padding:12px 24px">Cobrar e imprimir talão</button><button onclick="cart=[];posDisc=0;go('caixa')">Limpar</button></div>
+  <div class="err" id="msg"></div></div>`;
+  $('pos_q').oninput=e=>{posQ=e.target.value;posProds()};
+  $('pos_q').onkeydown=e=>{if(e.key==='Enter'){const q=posQ.trim().toLowerCase();const p=cache.products.find(x=>x.code.toLowerCase()===q||(x.barcode&&x.barcode===posQ.trim()))||posFiltered()[0];if(p){posAdd(p.id);posQ='';$('pos_q').value='';posProds()}}};
+  posProds();posDraw();$('pos_q').focus();
+}
+async function cashOpen(){try{await api('/api/cash/open',{method:'POST',body:{opening_float:$('cx_fl').value||'0'}});go('caixa')}catch(e){fail(e)}}
+function posFiltered(){const q=posQ.trim().toLowerCase();return cache.products.filter(p=>p.active!==false&&(!q||p.code.toLowerCase().includes(q)||(p.barcode||'')===posQ.trim()||p.description.toLowerCase().includes(q))).slice(0,24)}
+function posProds(){$('pos_prods').innerHTML=posFiltered().map(p=>`<button onclick="posAdd(${p.id})" style="min-width:150px;text-align:left"><b>${esc(p.description)}</b><br><small>${esc(p.code)} · ${kz(p.price)}${p.track_stock?` · <span class="${Number(p.on_hand)<=0?'err':''}">stock ${Number(p.on_hand)}</span>`:''}</small></button>`).join('')||'<span class="mut">Nenhum produto.</span>'}
+function posAdd(id){const l=cart.find(x=>x.id===id);if(l)l.q+=1;else cart.push({id,q:1});posDraw()}
+function posCalc(){
+  const f=1-posDisc/100;let net=0,tax=0;
+  const rows=cart.map((l,i)=>{const p=cache.products.find(x=>x.id===l.id);const gross=Number(p.price)*l.q;const disc=Math.round(gross*posDisc)/100;const b=gross-disc;const t=p.tax_type==='NS'?0:Math.ceil(b*Number(p.tax_percentage)-1e-9)/100;net+=b;tax+=t;return {p,l,i,disc,tot:b+t}});
+  return {rows,total:net+tax};
+}
+function posDraw(){
+  const {rows,total}=posCalc();
+  $('pos_cart').innerHTML=rows.length?`<table>${rows.map(r=>`<tr><td>${esc(r.p.description)}${r.p.track_stock&&Number(r.p.on_hand)<r.l.q?' <span class="pill bad">sem stock</span>':''}</td><td class="n"><button onclick="posQty(${r.i},-1)">−</button> ${r.l.q} <button onclick="posQty(${r.i},1)">+</button></td><td class="n">${kz(r.tot)}</td></tr>`).join('')}</table><p class="n" style="font-size:24px"><b>Total ${kz(total)}</b></p>`:'<p class="mut">Carrinho vazio.</p>';
+  document.querySelectorAll('#pos_pay button').forEach(b=>b.className=b.dataset.m===posPay?'p':'');
+  const cashSale=posPay==='NU';$('pos_recv_l').style.display=cashSale?'block':'none';
+  let troco=$('pos_troco');if(!troco){troco=document.createElement('p');troco.id='pos_troco';troco.style.cssText='font-size:20px;margin:6px 0';$('pos_pay').before(troco)}
+  const rec=Number($('pos_recv').value);
+  troco.innerHTML=cashSale&&rec>0&&total>0?(rec>=total-0.005?`Troco: <b>${kz(rec-total)}</b>`:`<span class="err">Falta receber ${kz(total-rec)}</span>`):'';
+}
+function posQty(i,d){cart[i].q+=d;if(cart[i].q<=0)cart.splice(i,1);posDraw()}
+async function posNewCustomer(){
+  const name=await askText('Novo cliente','Nome do cliente:','Seguinte');if(!name)return;const nifIn=await askText('NIF do cliente','NIF (deixe vazio para consumidor final):','Criar cliente');if(nifIn===null)return;const nif=nifIn||'999999999';
+  try{const r=await api('/api/customers',{method:'POST',body:{name,tax_id:nif}});cache.customers=await api('/api/customers');await vPos();$('pos_cli').value=r.id}catch(e){fail(e)}
+}
+async function posCharge(){
+  if(!cart.length)return fail(perr('Carrinho vazio.'));
+  const {rows,total}=posCalc();
+  if(posPay==='NU'){const rec=Number($('pos_recv').value);if(rec>0&&rec<total-0.005)return fail(perr('O valor recebido é inferior ao total.'))}
+  const rel=lock(clicked(),'A emitir…');if(!rel)return;
+  try{const r=await api('/api/documents',{method:'POST',body:{document_type:'FR',customer_id:$('pos_cli').value?Number($('pos_cli').value):null,payment_method:posPay,items:rows.map(x=>({product_id:x.l.id,quantity:String(x.l.q),discount:String(x.disc)}))}});
+    const warn=(r.stock_warnings||[]).join('\n');cart=[];posDisc=0;printDoc(r.id,'thermal');await vPos();
+    $('msg').style.color='var(--ok)';$('msg').textContent='Venda emitida.'+(warn?' '+warn:'')}catch(e){fail(e)}finally{rel()}
+}
+async function vCashClose(){
+  const c=await api('/api/cash/current');if(!c.session)return go('caixa');
+  const s=c.summary;
+  $('app').innerHTML=`<div class="card" style="max-width:560px"><h2>Fechar caixa</h2><p class="mut">Aberta às ${esc(s.opened_at.slice(11,16))} · ${s.documents} documento(s) (facturas/recibo e recibos).</p>
+  <table><tr><td>Fundo de maneio</td><td class="n">${kz(s.opening_float)}</td></tr>${s.by_method.map(m=>`<tr><td>${esc(PAYN[m.method]||m.method)}</td><td class="n">${kz(m.amount)}</td></tr>`).join('')}
+  ${Number(s.refunds_total)?`<tr><td>Devoluções por nota de crédito (${s.refunds_count})</td><td class="n">− ${kz(s.refunds_total)}</td></tr>`:''}
+  <tr><td><b>Dinheiro que devia estar na gaveta</b></td><td class="n"><b>${kz(s.expected_cash)}</b></td></tr></table>
+  <p class="mut">Só as devoluções em numerário saem do dinheiro esperado.</p>
+  ${field('cx_cnt','Dinheiro contado (Kz)','number','')}${field('cx_note','Observação (opcional)')}
+  <div class="row"><button class="p" onclick="cashClose()">Fechar caixa</button><button onclick="go('caixa')">Voltar</button></div><div class="err" id="msg"></div></div>`;
+}
+async function cashClose(){
+  const v=$('cx_cnt').value;if(v==='')return fail(perr('Indique o dinheiro contado.'));
+  const btn=clicked();
+  if(!await ask('Fechar a caixa','Vai fechar a caixa com '+kz(v)+' contados. Depois de fechada, só pode abrir outra.','Fechar a caixa'))return;
+  const rel=lock(btn,'A fechar…');if(!rel)return;
+  try{const r=await api('/api/cash/close',{method:'POST',body:{counted_cash:v,note:$('cx_note').value}});
+    const d=Number(r.difference);
+    $('app').innerHTML=`<div class="card" style="max-width:560px"><h2>Caixa fechada</h2><table><tr><td>Esperado</td><td class="n">${kz(r.expected_cash)}</td></tr><tr><td>Contado</td><td class="n">${kz(r.counted_cash)}</td></tr>
+    <tr><td><b>Diferença</b></td><td class="n"><b class="${Math.abs(d)<0.005?'':'err'}">${kz(d)}</b></td></tr></table><p class="mut">${Math.abs(d)<0.005?'Caixa certa.':d<0?'Falta dinheiro.':'Sobra dinheiro.'}</p>
+    <div class="row"><button onclick="window.print()">Imprimir</button><button class="p" onclick="go('caixa')">Abrir nova caixa</button></div></div>`}catch(e){fail(e)}
+}
+
+async function vReceipt(id){
+  const {document:d}=await api('/api/documents/'+id);
+  $('app').innerHTML=`<div class="card"><h2>Recibo sobre ${esc(d.document_no)}</h2><p>Total ${kz(d.gross_total)} · saldo em aberto <b>${kz(d.balance)}</b></p>
+  <div class="grid">${field('r_amt','Valor recebido (Kz)','number',Number(d.balance).toFixed(2))}
+  <label>Meio de pagamento<select id="r_met"><option value="NU">Numerário</option><option value="TB">Transferência bancária</option><option value="MB">Multicaixa</option><option value="CD">Cartão de débito</option><option value="CC">Cartão de crédito</option><option value="CH">Cheque</option><option value="OU">Outro</option></select></label></div>
+  <div class="row"><button class="p" onclick="doReceipt(${d.id})">Emitir recibo</button><button onclick="go('ver',${d.id})">Cancelar</button></div><div class="err" id="msg"></div></div>`;
+}
+async function doReceipt(id){
+  const btn=clicked();
+  if(!await ask('Emitir recibo','Depois de emitido, o recibo não pode ser alterado nem apagado.','Emitir recibo'))return;
+  const rel=lock(btn,'A emitir…');if(!rel)return;
+  try{const r=await api('/api/receipts',{method:'POST',body:{document_id:id,amount:$('r_amt').value,method:$('r_met').value}});go('ver',r.id)}catch(e){fail(e)}finally{rel()}
+}
+async function vAgt(){
+  const c=await api('/api/contingency');
+  const y=new Date().getFullYear(),m=new Date().getMonth()+1;
+  $('app').innerHTML=`<div class="card"><h2>Contingência</h2>
+  <p>${c.in_contingency?`<b>Ligada</b> desde ${esc(c.contingency_since)}. ${c.contingency_notified_at?'AGT avisada em '+esc(c.contingency_notified_at):'Ainda não registou o aviso à AGT.'}`:'Desligada.'}</p>
+  <p class="mut">Use quando não houver comunicação com a plataforma da AGT. Os documentos emitidos levam a menção «Emitido em contingência, pendente de autorização» e têm de ser enviados depois. O aviso imediato à AGT (DP 71/25, art. 18.º) é feito por si fora do programa; aqui só fica registado.</p>
+  <div class="row"><button class="p" onclick="setCont(${!c.in_contingency})">${c.in_contingency?'Desligar contingência':'Ligar contingência'}</button>${c.in_contingency&&!c.contingency_notified_at?'<button onclick="contNotified()">Registar que avisei a AGT</button>':''}</div></div>
+  <div class="card"><h2>Comunicação com a AGT</h2>
+  <p>Dias desde a última comunicação: <b>${c.days_without_agt}</b> (bloqueio aos ${c.block_days}${c.block_enforced?'':' · desligado'}) · Documentos por enviar: <b>${c.pending_documents}</b></p>
+  <p class="mut">Precisa do endereço e credenciais do ambiente de homologação da AGT (variáveis AGT_BASE_URL e AGT_AUTH_TOKEN). Ainda não foi testado contra a AGT real.</p>
+  <div class="row"><button class="p" onclick="agtDo('submit')">Enviar documentos pendentes</button><button onclick="agtDo('refresh')">Consultar resultado dos envios</button></div><pre id="agtout"></pre><div class="err" id="msg"></div></div>
+  <div class="card"><h2>SAF-T (AO)</h2><p class="mut">Ficheiro mensal de facturação. <b>Não validado contra o XSD oficial</b>: confronte com o esquema da AGT antes de entregar.</p>
+  <div class="grid">${field('f_y','Ano','number',y)}${field('f_m','Mês','number',m)}</div>
+  <div class="row"><button onclick="download('/api/saft?year='+$('f_y').value+'&month='+$('f_m').value,'SAFT-AO_'+$('f_y').value+'-'+String($('f_m').value).padStart(2,'0')+'.xml')">Descarregar SAF-T</button></div></div>`;
+}
+async function setCont(on){try{await api('/api/contingency',{method:'POST',body:{active:on}});go('agt')}catch(e){fail(e)}}
+async function contNotified(){try{await api('/api/contingency/notified',{method:'POST'});go('agt')}catch(e){fail(e)}}
+async function agtDo(w){try{const r=await api('/api/agt/'+w,{method:'POST'});$('agtout').textContent=JSON.stringify(r,null,2)}catch(e){fail(e)}}
+async function vDebit(id){
+  const {document:d}=await api('/api/documents/'+id);
+  $('app').innerHTML=`<div class="card"><h2>Nota de débito sobre ${esc(d.document_no)}</h2><p class="mut">Para cobrar valores adicionais ao mesmo cliente (juros, portes, diferenças de preço).</p>
+  <div class="grid"><label>Produto ou serviço<select id="nd_prod">${cache.products.map(p=>`<option value="${p.id}">${esc(p.description)} · ${kz(p.price)}</option>`).join('')}</select></label>
+  ${field('nd_qty','Quantidade','number','1')}${field('nd_price','Preço unitário (Kz, vazio = preço do produto)','number','')}</div>
+  <label>Motivo (máx. 60 caracteres)<input id="nd_why" maxlength="60"></label>
+  <div class="row"><button class="p" onclick="doDebit(${d.id})">Emitir nota de débito</button><button onclick="go('ver',${d.id})">Cancelar</button></div><div class="err" id="msg"></div></div>`;
+}
+async function doDebit(id){
+  const btn=clicked();
+  if(!await ask('Emitir nota de débito','Depois de emitida, a nota de débito não pode ser alterada nem apagada.','Emitir nota de débito'))return;
+  const rel=lock(btn,'A emitir…');if(!rel)return;
+  const it={product_id:Number($('nd_prod').value),quantity:$('nd_qty').value};if($('nd_price').value)it.unit_price=$('nd_price').value;
+  try{const r=await api('/api/documents',{method:'POST',body:{document_type:'ND',reference_document_id:id,reason:$('nd_why').value,items:[it]}});go('ver',r.id)}catch(e){fail(e)}finally{rel()}
+}
+async function vAnnul(id){
+  const {document:d}=await api('/api/documents/'+id);
+  $('app').innerHTML=`<div class="card"><h2>Anular ${esc(d.document_no)}</h2>
+  <p class="mut">A anulação directa (sem nota de crédito) só é permitida se a factura <b>não foi entregue ao adquirente</b> (DP 71/25, art. 8.º n.º 9) e ainda não tem notas ou recibos. Caso contrário, emita uma nota de crédito de anulação. Ainda por confirmar: como a AGT recebe a anulação.</p>
+  <label>Motivo<input id="an_why" maxlength="200"></label>
+  <label style="flex-direction:row;gap:8px"><input id="an_ok" type="checkbox" style="width:auto"> Confirmo que este documento não foi entregue ao adquirente</label>
+  <div class="row"><button class="p" onclick="doAnnul(${d.id})">Anular documento</button><button onclick="go('ver',${d.id})">Cancelar</button></div><div class="err" id="msg"></div></div>`;
+}
+async function doAnnul(id){
+  const btn=clicked();
+  if(!await ask('Anular documento','A anulação não se pode desfazer. O documento fica anulado de forma definitiva.','Anular documento',true))return;
+  const rel=lock(btn,'A anular…');if(!rel)return;
+  try{await api(`/api/documents/${id}/annul`,{method:'POST',body:{reason:$('an_why').value,not_sent_to_buyer:$('an_ok').checked}});go('ver',id)}catch(e){fail(e)}finally{rel()}
+}
+async function vUsers(){
+  const u=await api('/api/users');
+  $('app').innerHTML=`<div class="card"><h2>Novo utilizador</h2><div class="grid">${field('u_user','Nome de utilizador')}${field('u_name','Nome completo')}${field('u_pass','Palavra-passe (mín. 8)','password')}
+  <label>Perfil<select id="u_role"><option value="operator">Operador</option><option value="caixa">Caixa (só vende)</option><option value="contabilista">Contabilista (só leitura)</option><option value="admin">Administrador</option></select></label></div>
+  <div class="row"><button class="p" onclick="addUser()">Criar</button></div><div class="err" id="msg"></div></div>
+  <div class="card"><h2>Utilizadores</h2><table class="st"><tr><th>Utilizador</th><th>Nome</th><th>Perfil</th><th>Estado</th><th></th></tr>
+  ${u.map(x=>`<tr><td>${esc(x.username)}</td><td>${esc(x.full_name)}</td><td>${ROLE_NAMES[x.role]||x.role}</td><td>${x.active?'Activo':'Desactivado'}</td>
+  <td><button onclick="userActive(${x.id},${!x.active})">${x.active?'Desactivar':'Activar'}</button> <button onclick="userPass(${x.id})">Nova palavra-passe</button></td></tr>`).join('')}</table></div>
+  <div class="card"><h2>A minha palavra-passe</h2><div class="grid">${field('pw_cur','Actual','password')}${field('pw_new','Nova (mín. 8)','password')}</div>
+  <div class="row"><button onclick="myPass()">Alterar</button></div><div class="err" id="msg2"></div></div>`;
+}
+async function addUser(){try{await api('/api/users',{method:'POST',body:{username:$('u_user').value,full_name:$('u_name').value,password:$('u_pass').value,role:$('u_role').value}});go('users')}catch(e){fail(e)}}
+async function userActive(id,a){try{await api(`/api/users/${id}/active`,{method:'POST',body:{active:a}});go('users')}catch(e){fail(e)}}
+async function userPass(id){const p=await askText('Nova palavra-passe','Escreva a nova palavra-passe (mínimo 8 caracteres).','Guardar','password');if(!p)return;try{await api(`/api/users/${id}/password`,{method:'POST',body:{new_password:p}});toast('Palavra-passe redefinida.')}catch(e){fail(e)}}
+async function myPass(){try{await api(`/api/users/${me.id}/password`,{method:'POST',body:{current_password:$('pw_cur').value,new_password:$('pw_new').value}});toast('Palavra-passe alterada. Entre novamente.');logout()}catch(e){fail(e,'msg2')}}
+async function vBackups(){
+  let b;try{b=await api('/api/backups')}catch(e){return fail(e)}
+  if(!b.available){$('app').innerHTML=`<div class="card"><h2>Cópias de segurança</h2><p class="mut">Neste modo (servidor), as cópias são feitas pelo administrador do servidor. Pode descarregar uma em <a href="#" onclick="go('empresas');return false">Empresas e cópias</a>.</p></div>`;return}
+  const sz=n=>n>1048576?(n/1048576).toFixed(1)+' MB':Math.max(1,Math.round(n/1024))+' KB';
+  $('app').innerHTML=`<div class="card"><h2>Cópias de segurança</h2>
+  <p class="mut">O programa faz uma cópia por dia, sozinho, e guarda as últimas 30. Guarde também uma cópia <b>fora deste computador</b> (pen, disco externo ou e-mail): se o computador avariar, as cópias que estão nele perdem-se.</p>
+  <p class="mut">Pasta das cópias: <code>${esc(b.folder)}</code></p>
+  ${b.pending_restore?'<p class="err">Há um restauro preparado. Feche o VGT e volte a abri-lo para o aplicar.</p>':''}
+  <div class="row"><button class="p" onclick="bkNow()">Fazer cópia agora</button><button onclick="document.getElementById('bk_file').click()">Restaurar a partir de um ficheiro…</button><input type="file" accept=".zip" id="bk_file" style="display:none" onchange="bkUpload(this)"></div></div>
+  <div class="card"><h2>Cópias existentes</h2>${b.items.length?`<table class="st"><tr><th>Data</th><th>Ficheiro</th><th class="n">Tamanho</th><th></th></tr>${b.items.map(x=>`<tr><td>${esc(x.modified)}</td><td>${esc(x.name)}</td><td class="n">${sz(x.size)}</td><td class="n"><button onclick="download('/api/backups/'+encodeURIComponent('${esc(x.name)}'),'${esc(x.name)}')">Guardar fora</button> <button onclick="bkRestore('${esc(x.name)}')">Restaurar</button></td></tr>`).join('')}</table>`:'<p class="mut">Ainda não há cópias.</p>'}</div>`;
+}
+async function bkNow(){try{await api('/api/backups/now',{method:'POST'});toast('Cópia feita.');vBackups()}catch(e){fail(e)}}
+async function bkRestore(name){
+  const btn=clicked();
+  if(!await ask('Restaurar cópia de segurança','Os dados actuais serão substituídos pelos desta cópia quando reabrir o VGT.\nOs dados actuais ficam guardados na pasta das cópias («antes-do-restauro»).','Restaurar cópia',true))return;
+  const rel=lock(btn,'A preparar…');if(!rel)return;
+  try{const r=await api(`/api/backups/${encodeURIComponent(name)}/restore`,{method:'POST'});await tell(r.message,'Cópia preparada');vBackups()}catch(e){fail(e)}finally{rel()}}
+async function bkUpload(inp){
+  const f=inp.files[0];if(!f)return;
+  try{const r=await fetch('/api/backups/upload',{method:'POST',headers:{Authorization:'Bearer '+token,'Content-Type':'application/octet-stream'},body:f});
+    if(!r.ok){let m='Erro '+r.status;try{m=(await r.json()).detail||m}catch(e){}throw perr(m)}
+    const j=await r.json();await bkRestore(j.name)}catch(e){fail(e)}
+}
+async function vCompanies(){
+  let list=null;try{list=await api('/api/companies')}catch(e){}
+  $('app').innerHTML=`<div class="card"><h2>Cópia de segurança</h2><p class="mut">Descarrega a base de dados completa e as chaves do produtor. Guarde o ficheiro fora deste computador e a palavra-passe das chaves (FACT_KEY_PASSPHRASE) separada.${list?'':' Só o administrador principal pode fazer isto.'}</p>
+  ${list?`<div class="row"><button class="p" onclick="download('/api/backup','copia-facturacao.zip')">Descarregar cópia</button></div>`:''}</div>
+  ${list?`<div class="card"><h2>Empresas desta instalação</h2><table><tr><th>NIF</th><th>Nome</th></tr>${list.map(c=>`<tr><td>${esc(c.nif)}</td><td>${esc(c.name)}</td></tr>`).join('')}</table></div>
+  <div class="card"><h2>Nova empresa</h2><p class="mut">Cada empresa tem as suas séries, clientes, documentos e utilizadores, e não vê os das outras.</p><div class="grid">${field('e_nif','NIF')}${field('e_name','Nome da empresa')}${regimeSel('e_reg','GERAL')}${field('e_addr','Morada')}${field('e_city','Cidade')}${field('e_user','Utilizador administrador')}${field('e_pass','Palavra-passe (mín. 8)','password')}</div>
+  <div class="row"><button class="p" onclick="addCompany()">Criar empresa</button></div><div class="err" id="msg"></div></div>`:''}`;
+}
+async function addCompany(){if(!vcheck(['e_nif','e_mail','e_phone']))return;try{await api('/api/companies',{method:'POST',body:{nif:$('e_nif').value,name:$('e_name').value,address:$('e_addr').value,city:$('e_city').value,admin_username:$('e_user').value,admin_password:$('e_pass').value,vat_regime:$('e_reg').value}});go('empresas')}catch(e){fail(e)}}
+/* ---------- localização (Angola) ----------
+   Províncias: 21 (divisão de 2024). Municípios: lista oficial anterior a 2024 (164); as províncias criadas em 2024
+   (Cuando, Cubango, Moxico Leste, Icolo e Bengo) mostram os municípios da província de origem. POR CONFIRMAR.
+   Município, cidade e bairro aceitam sempre texto livre («Outro»). */
+const ANGOLA={"Bengo":["Ambriz","Bula Atumba","Dande","Dembos-Quibaxe","Nambuangongo","Pango Aluquém"],"Benguela":["Balombo","Baía Farta","Benguela","Bocoio","Caimbambo","Catumbela","Chongorói","Cubal","Ganda","Lobito"],"Bié":["Andulo","Camacupa","Catabola","Chinguar","Chitembo","Cuemba","Cunhinga","Cuíto","N'harea"],"Cabinda":["Belize","Buco-Zau","Cabinda","Cacongo"],"Cuando":["Calai","Cuangar","Cuchi","Cuito Cuanavale","Dirico","Mavinga","Menongue","Nancova","Rivungo"],"Cuanza Norte":["Ambaca","Banga","Bolongongo","Cambambe","Cazengo","Golungo Alto","Gonguembo","Lucala","Quiculungo","Samba Cajú"],"Cuanza Sul":["Amboim","Cassongue","Cela","Waku Kungo","Conda","Ebo","Libolo","Mussende","Quibala","Quilenda","Seles","Sumbe"],"Cubango":["Calai","Cuangar","Cuchi","Cuito Cuanavale","Dirico","Mavinga","Menongue","Nancova","Rivungo"],"Cunene":["Cahama","Cuanhama","Curoca","Cuvelai","Namacunde","Ombadja"],"Huambo":["Bailundo","Caála","Katchiungo","Ekunha","Huambo","Londuimbale","Longonjo","Mungo","Tchicala-Tcholoanga","Tchindjenje","Ucuma"],"Huíla":["Caconda","Caluquembe","Chiange","Chibia","Chicomba","Chipindo","Gambos","Humpata","Jamba","Kuvango","Lubango","Matala","Quilengues","Quipungo"],"Icolo e Bengo":["Belas","Cacuaco","Cazenga","Icolo e Bengo","Luanda","Quilamba Quiaxi","Quissama","Talatona","Viana"],"Luanda":["Belas","Cacuaco","Cazenga","Icolo e Bengo","Luanda","Quilamba Quiaxi","Quissama","Talatona","Viana"],"Lunda Norte":["Cambulo","Capenda-Camulemba","Caungula","Chitato","Cuango","Cuilo","Lóvua","Lubalo","Lucapa","Xá-Muteba"],"Lunda Sul":["Cacolo","Dala","Muconda","Saurimo"],"Malanje":["Cacuso","Calandula","Cambundi-Catembo","Cangandala","Caombo","Cunda-dia-baze","Kivaba Nzogi","Luquembo","Malanje","Marimba","Massango","Mucari","Quela","Quirima"],"Moxico":["Alto Zambeze","Camanongue","Cameia","Leua","Luau","Luena","Luacano","Lumbala Nguimbo","Luchazes"],"Moxico Leste":["Alto Zambeze","Camanongue","Cameia","Leua","Luau","Luena","Luacano","Lumbala Nguimbo","Luchazes"],"Namibe":["Bibala","Camacuio","Moçâmedes","Tômbua","Virei"],"Uíge":["Ambuila","Bembe","Buengas","Bungo","Cangola","Damba","Mucaba","Negage","Puri","Quimbele","Quitexe","Santa Cruz","Sanza Pombo","Songo","Uíge","Maquela do Zombo"],"Zaire":["Cuimba","M'Banza Kongo","Noqui","N'Zeto","Soyo","Tomboco"]};
+function geoFields(p,v){
+  v=v||{};
+  const provs=Object.keys(ANGOLA);
+  return `<label>Província<select id="${p}_prov" onchange="geoProv('${p}')"><option value="">—</option>${provs.map(x=>`<option ${x===v.province?'selected':''}>${esc(x)}</option>`).join('')}</select></label>
+  <label>Município<select id="${p}_mun" onchange="geoMun('${p}')"></select></label>
+  <label id="${p}_munoutro_l" style="display:none">Município (escreva)<input id="${p}_munoutro"></label>
+  <label>Cidade<input id="${p}_city" list="${p}_cities" value="${esc(v.city||'')}" placeholder="escolha ou escreva"><datalist id="${p}_cities"></datalist></label>
+  <label>Bairro<input id="${p}_bairro" value="${esc(v.neighborhood||'')}" placeholder="escreva o bairro"></label>`;
+}
+function geoInit(p,v){
+  v=v||{};geoProv(p,v.municipality);
+}
+function geoProv(p,keep){
+  const pr=$(p+'_prov').value,list=ANGOLA[pr]||[],m=$(p+'_mun');
+  m.innerHTML='<option value="">—</option>'+list.map(x=>`<option>${esc(x)}</option>`).join('')+'<option value="__outro">Outro (escrever)</option>';
+  if(keep){if(list.includes(keep))m.value=keep;else{m.value='__outro';$(p+'_munoutro').value=keep}}
+  geoMun(p);
+}
+function geoMun(p){
+  const m=$(p+'_mun').value;$(p+'_munoutro_l').style.display=m==='__outro'?'block':'none';
+  const pr=$(p+'_prov').value;$(p+'_cities').innerHTML=(ANGOLA[pr]||[]).map(x=>`<option value="${esc(x)}">`).join('');
+}
+function geoVals(p,edit){
+  const m=$(p+'_mun').value,e=edit?'':null;
+  return {province:$(p+'_prov').value||e,municipality:(m==='__outro'?$(p+'_munoutro').value:m)||e,city:$(p+'_city').value||e,neighborhood:$(p+'_bairro').value||e};
+}
+
+/* ---------- clientes ---------- */
+function vClients(){
+  $('app').innerHTML=`<div class="card"><h2>Novo cliente</h2><div class="grid">${field('c_name','Nome')}${field('c_nif','NIF')}${geoFields('c')}${field('c_addr','Rua / nº / referência')}${field('c_post','Código postal')}${field('c_phone','Telefone')}${field('c_mail','E-mail','email')}</div>
+  <div class="row"><button class="p" onclick="addClient()">Guardar</button></div><div class="err" id="msg"></div></div>
+  <div class="card"><label>Procurar<input id="cl_q" placeholder="nome ou NIF" oninput="clDraw()"></label><div id="cl_list"></div></div>`;
+  geoInit('c');clDraw();
+}
+function focusForm(){window.scrollTo(0,0);const i=document.querySelector('#app .card input');if(i)i.focus()}
+function clDraw(){
+  const q=($('cl_q').value||'').toLowerCase();
+  const l=cache.customers.filter(c=>!q||c.name.toLowerCase().includes(q)||String(c.tax_id).includes(q));
+  $('cl_list').dataset.total=cache.customers.length;
+  $('cl_list').innerHTML=l.length?`<table class="st"><tr><th>Nome</th><th>NIF</th><th>Cidade</th><th>Contacto</th><th></th></tr>${l.map(c=>`<tr><td><button onclick="go('ficha',${c.id})">${esc(c.name)}</button></td><td>${esc(c.tax_id)}</td><td>${esc(c.city)}</td><td>${esc(c.phone||c.email)}</td><td><button onclick="go('cliente',${c.id})">Editar</button></td></tr>`).join('')}</table>`:`<div class="empty"><p>${cache.customers.length?'Nenhum cliente corresponde à pesquisa.':'Ainda não há clientes.'}</p>${cache.customers.length?'':'<button class="p" onclick="focusForm()">Adicionar cliente</button>'}</div>`;
+  enhanceTables($('cl_list'));
+}
+async function vClientCard(id){
+  const s=await api(`/api/customers/${id}/summary`),c=s.customer;
+  $('app').innerHTML=`<div class="card"><h2>${esc(c.name)}</h2><p class="mut">NIF ${esc(c.tax_id)}${c.address?' · '+esc(c.address):''}${c.city?', '+esc(c.city):''}${c.phone?' · '+esc(c.phone):''}${c.email?' · '+esc(c.email):''}</p>
+  <div class="tiles"><div class="tile"><small>Vendas líquidas</small><b>${kz(s.net_sales)}</b><span>${s.documents} documento(s)</span></div><div class="tile ${Number(s.balance)>0?'warnt':''}"><small>Em dívida</small><b>${kz(s.balance)}</b><span>${Number(s.balance)>0?'Por receber':'Sem dívida'}</span></div></div>
+  <div class="row"><button class="p" onclick="go('novo',{cust:${c.id}})">Novo documento</button><button onclick="docF.customer_id=${c.id};docF.page=0;go('docs')">Todos os documentos</button><button onclick="go('contacorrente',${c.id})">Conta corrente</button><button onclick="go('cliente',${c.id})">Editar</button><button onclick="go('clientes')">Voltar</button></div></div>
+  <div class="card"><h2>Últimos documentos</h2>${s.last_documents.length?`<table>${s.last_documents.map(d=>`<tr><td>${esc(TN[d.document_type]||d.document_type)}</td><td><button onclick="go('ver',${d.id})">${esc(d.document_no)}</button></td><td>${d.document_date}</td><td class="n">${kz(d.gross_total)}</td><td>${d.annulled?'<span class="pill bad">Anulado</span>':''}</td></tr>`).join('')}</table>`:'<p class="mut">Ainda sem documentos.</p>'}</div>`;
+}
+function vClientEdit(id){
+  const c=cache.customers.find(x=>x.id==id);
+  $('app').innerHTML=`<div class="card"><h2>Editar cliente</h2><p class="mut">Os documentos já emitidos mantêm os dados com que foram emitidos.</p><div class="grid">${field('c_name','Nome','text',c.name)}${field('c_nif','NIF','text',c.tax_id)}${geoFields('c',c)}${field('c_addr','Rua / nº / referência','text',c.address||'')}${field('c_post','Código postal','text',c.postal_code||'')}${field('c_phone','Telefone','text',c.phone||'')}${field('c_mail','E-mail','email',c.email||'')}</div>
+  <div class="row"><button class="p" onclick="saveClient(${c.id})">Guardar</button><button onclick="go('clientes')">Cancelar</button></div><div class="err" id="msg"></div></div>`;
+  geoInit('c',c);
+}
+async function saveClient(id){if(!vcheck(['c_nif','c_mail','c_phone']))return;try{await api('/api/customers/'+id,{method:'PUT',body:{name:$('c_name').value,tax_id:$('c_nif').value,address:$('c_addr').value,...geoVals('c',true),postal_code:$('c_post').value,phone:$('c_phone').value,email:$('c_mail').value}});go('clientes')}catch(e){fail(e)}}
+async function addClient(){if(!vcheck(['c_nif','c_mail','c_phone']))return;try{await api('/api/customers',{method:'POST',body:{name:$('c_name').value,tax_id:$('c_nif').value||'999999999',address:$('c_addr').value,...geoVals('c'),postal_code:$('c_post').value||null,phone:$('c_phone').value||null,email:$('c_mail').value||null}});go('clientes')}catch(e){fail(e)}}
+
+/* ---------- produtos ---------- */
+const EXEMPT=['M00','M02','M04','M10','M11','M12','M13','M14','M15','M16','M17','M18','M19','M20','M21','M22','M23','M24','M30','M31','M32','M33','M34','M35','M36','M37','M38','M80','M81','M82','M83','M84','M85','M86','M90','M91','M92','M93'];
+const canEdit=()=>me&&['admin','operator'].includes(me.role);
+function vProducts(){
+  $('app').innerHTML=`${canEdit()?`<div class="card"><h2>Novo produto ou serviço</h2><div class="grid">${field('p_code','Código')}${field('p_desc','Descrição')}
+  <label>Tipo<select id="p_kind" onchange="$('p_stk').style.display=this.value==='S'?'none':'block'"><option value="P">Produto</option><option value="S">Serviço</option></select></label>${field('p_price','Preço sem IVA (Kz)','number')}
+  <label>Taxa de IVA<select id="p_rate"><option value="14">14% (geral)</option><option value="7">7% (simplificado, hotelaria e restauração)</option><option value="5">5% (bens alimentares e insumos agrícolas)</option><option value="1">1% (Cabinda)</option><option value="0">0% (isento: escolha o código)</option><option value="NS">Não sujeito a IVA (NS, M02)</option></select></label>
+  <label>Código de isenção (taxa 0)<select id="p_ex"><option value="">-</option>${EXEMPT.map(c=>`<option>${c}</option>`).join('')}</select></label>${field('p_bar','Código de barras (opcional)')}${field('p_cat','Categoria (opcional)')}${field('p_brand','Marca (opcional)')}</div>
+  <div id="p_stk" style="margin-top:8px"><label style="display:flex;gap:8px;align-items:center"><input type="checkbox" id="p_track" style="width:auto" onchange="$('p_stkf').style.display=this.checked?'grid':'none'"> Controlar o stock deste produto</label>
+  <div class="grid" id="p_stkf" style="display:none">${field('p_init','Quantidade inicial em stock','number','0')}${field('p_min','Avisar quando chegar a (stock mínimo)','number','0')}</div></div>
+  <div class="row"><button class="p" onclick="addProduct()">Guardar</button></div><div class="err" id="msg"></div></div>`:''}
+  <div class="card"><label>Procurar<input id="pr_q" placeholder="código, nome ou código de barras" oninput="prDraw()"></label><div id="pr_list"></div></div>`;
+  prDraw();
+}
+function prDraw(){
+  const q=($('pr_q').value||'').toLowerCase();
+  const l=cache.products.filter(p=>!q||p.code.toLowerCase().includes(q)||(p.category||'').toLowerCase().includes(q)||(p.brand||'').toLowerCase().includes(q)||p.description.toLowerCase().includes(q)||(p.barcode||'')===q);
+  $('pr_list').dataset.total=cache.products.length;
+  $('pr_list').innerHTML=l.length?`<table class="st"><tr><th>Código</th><th>Descrição</th><th>Tipo</th><th>Categoria</th><th class="n">Preço</th><th class="n">IVA</th><th class="n">Stock</th><th></th></tr>${l.map(p=>`<tr class="${p.active===false?'mut':''}"><td>${esc(p.code)}</td><td>${esc(p.description)}${p.active===false?' <span class="pill mut">inactivo</span>':''}</td><td>${p.kind==='S'?'Serviço':'Produto'}</td><td>${esc([p.category,p.brand].filter(Boolean).join(' · '))}</td><td class="n">${kz(p.price)}</td><td class="n">${p.tax_type==='NS'?'NS':Number(p.tax_percentage)+'%'}${p.tax_region==='AO-CAB'?' (Cabinda)':''}</td><td class="n">${p.track_stock?`<b class="${Number(p.on_hand)<=Number(p.stock_min)?'err':''}">${Number(p.on_hand)}</b>`:'-'}</td><td>${canEdit()?`<button onclick="go('produto',${p.id})">Editar</button>`:''}</td></tr>`).join('')}</table>`:`<div class="empty"><p>${cache.products.length?'Nenhum produto corresponde à pesquisa.':'Ainda não há produtos nem serviços.'}</p>${cache.products.length?'':'<button class="p" onclick="focusForm()">Adicionar produto ou serviço</button>'}</div>`;
+  enhanceTables($('pr_list'));
+}
+async function addProduct(){
+  const rate=$('p_rate').value,track=$('p_kind').value==='P'&&$('p_track').checked;
+  try{const r=await api('/api/products',{method:'POST',body:{code:$('p_code').value,description:$('p_desc').value,kind:$('p_kind').value,price:$('p_price').value||'0',tax_type:rate==='NS'?'NS':'IVA',tax_percentage:rate==='NS'?'0':rate,tax_region:rate==='1'?'AO-CAB':'AO',tax_exemption_code:rate==='NS'?'M02':(rate==='0'?($('p_ex').value||null):null),barcode:$('p_bar').value||null,category:$('p_cat').value||null,brand:$('p_brand').value||null,track_stock:track,stock_min:track?($('p_min').value||'0'):'0'}});
+    const init=Number($('p_init')?.value||0);if(track&&init>0)await api(`/api/stock/${r.id}/move`,{method:'POST',body:{kind:'IN',quantity:String(init),note:'Stock inicial'}});
+    go('produtos')}catch(e){fail(e)}
+}
+function vProductEdit(id){
+  const p=cache.products.find(x=>x.id==id);
+  $('app').innerHTML=`<div class="card"><h2>Editar ${esc(p.description)}</h2><p class="mut">Código ${esc(p.code)}. O IVA e o código não se alteram (os documentos emitidos não mudam). Para mudar o IVA crie outro produto.</p>
+  <div class="grid">${field('pe_desc','Descrição','text',p.description)}${field('pe_price','Preço sem IVA (Kz)','number',Number(p.price))}${field('pe_unit','Unidade','text',p.unit)}${field('pe_bar','Código de barras','text',p.barcode||'')}${field('pe_cat','Categoria','text',p.category||'')}${field('pe_brand','Marca','text',p.brand||'')}
+  ${p.kind==='P'?`<label style="display:flex;gap:8px;align-items:center;margin-top:20px"><input type="checkbox" id="pe_track" style="width:auto" ${p.track_stock?'checked':''}> Controlar o stock</label>${field('pe_min','Stock mínimo','number',Number(p.stock_min))}`:''}
+  <label style="display:flex;gap:8px;align-items:center;margin-top:20px"><input type="checkbox" id="pe_act" style="width:auto" ${p.active!==false?'checked':''}> Activo (aparece na venda)</label></div>
+  <div class="row"><button class="p" onclick="saveProduct(${p.id})">Guardar</button><button onclick="go('produtos')">Cancelar</button></div><div class="err" id="msg"></div></div>`;
+}
+async function saveProduct(id){
+  const b={description:$('pe_desc').value,price:$('pe_price').value,unit:$('pe_unit').value,barcode:$('pe_bar').value,category:$('pe_cat').value,brand:$('pe_brand').value,active:$('pe_act').checked};
+  if($('pe_track')){b.track_stock=$('pe_track').checked;b.stock_min=$('pe_min').value||'0'}
+  try{await api('/api/products/'+id,{method:'PUT',body:b});go('produtos')}catch(e){fail(e)}
+}
+
+/* ---------- stock ---------- */
+async function vStock(){
+  const lv=await api('/api/stock');
+  $('app').innerHTML=`${canEdit()?`<div class="card"><h2>Movimento de stock</h2>${lv.length?`<div class="grid"><label>Produto<select id="sk_p">${lv.map(x=>`<option value="${x.product_id}">${esc(x.description)} (${Number(x.on_hand)})</option>`).join('')}</select></label>
+  <label>Movimento<select id="sk_k"><option value="IN">Entrada (compra, reposição)</option><option value="OUT">Saída (perda, consumo próprio)</option><option value="ADJ">Ajuste da contagem (use − para diminuir)</option></select></label>${field('sk_q','Quantidade','number','')}${field('sk_n','Nota (opcional)')}</div>
+  <div class="row"><button class="p" onclick="stockMove()">Registar</button></div><div class="err" id="msg"></div>`:'<p class="mut">Nenhum produto com controlo de stock. Ao criar ou editar um produto, marque «Controlar o stock».</p>'}</div>`:''}
+  <div class="card"><h2>Stock actual</h2>${lv.length?`<table class="st"><tr><th>Código</th><th>Produto</th><th class="n">Em stock</th><th class="n">Mínimo</th><th></th></tr>${lv.map(x=>`<tr><td>${esc(x.code)}</td><td>${esc(x.description)}</td><td class="n"><b class="${Number(x.on_hand)<=0?'err':''}">${Number(x.on_hand)} ${esc(x.unit)}</b>${x.low?' <span class="pill amber">baixo</span>':''}</td><td class="n">${Number(x.stock_min)}</td><td><button onclick="stockMovs(${x.product_id})">Movimentos</button></td></tr>`).join('')}</table>`:'<p class="mut">Sem produtos com controlo de stock.</p>'}</div><div id="sk_mov"></div>`;
+}
+async function stockMove(){
+  try{await api(`/api/stock/${$('sk_p').value}/move`,{method:'POST',body:{kind:$('sk_k').value,quantity:$('sk_q').value||'0',note:$('sk_n').value}});go('stock')}catch(e){fail(e)}
+}
+const MK={IN:'Entrada',OUT:'Saída',ADJ:'Ajuste',SALE:'Venda',RETURN:'Devolução',VOID:'Anulação',BUY:'Compra'};
+async function stockMovs(pid){
+  const m=await api(`/api/stock/${pid}/movements`);
+  $('sk_mov').innerHTML=`<div class="card"><h2>Movimentos</h2><table><tr><th>Data</th><th>Tipo</th><th class="n">Quantidade</th><th>Nota</th></tr>${m.map(x=>`<tr><td>${esc(x.created_at.slice(0,16).replace('T',' '))}</td><td>${MK[x.kind]||x.kind}</td><td class="n">${Number(x.quantity)}</td><td>${esc(x.note||'')}</td></tr>`).join('')}</table></div>`;
+}
+
+
+function vSeries(){
+  const y=new Date().getFullYear();
+  $('app').innerHTML=`<div class="card"><h2>Nova série</h2><p class="mut">O código tem de ter 3 a 60 letras ou números e incluir o ano (ex.: A${y}). Séries do ano seguinte só podem ser criadas depois de 15 de Dezembro.</p>
+  <div class="grid"><label>Tipo<select id="s_type"><option>FT</option><option>FR</option><option>NC</option><option>RC</option><option>ND</option><option>FA</option><option>FG</option><option value="OR">OR (orçamento)</option><option value="PP">PP (proforma)</option><option value="GT">GT (guia de transporte)</option></select></label>${field('s_code','Código da série','text','A'+y)}${field('s_year','Ano','number',y)}</div>
+  <div class="row"><button class="p" onclick="addSeries()">Criar</button></div><div class="err" id="msg"></div></div>
+  <div class="card"><table class="st"><tr><th>Tipo</th><th>Série</th><th>Ano</th><th class="n">Último número</th><th></th></tr>${cache.series.map(s=>`<tr><td>${s.document_type}</td><td>${esc(s.series_code)}</td><td>${s.series_year}</td><td class="n">${s.current_number}</td><td><button onclick="reqSeries(${s.id})">Pedir à AGT</button></td></tr>`).join('')}</table></div>`;
+}
+async function reqSeries(id){try{const r=await api('/api/series/'+id+'/request',{method:'POST'});alert(r.ok?'Série aceite pela AGT.':'A AGT não aceitou: '+JSON.stringify(r.response))}catch(e){fail(e)}}
+async function addSeries(){try{await api('/api/series',{method:'POST',body:{document_type:$('s_type').value,series_code:$('s_code').value,series_year:Number($('s_year').value)}});go('series')}catch(e){fail(e)}}
+
+/* ---------- dados da empresa ---------- */
+let logoNew;
+let subLines=[{}];
+async function vSubs(){
+  const L=await api('/api/subscriptions'),ro=me.role==='contabilista',due=L.filter(x=>x.due).length;
+  const PER={1:'Mensal',2:'Bimestral',3:'Trimestral',6:'Semestral',12:'Anual'};
+  $('app').innerHTML=`<div class="card"><h2>Avenças</h2><p class="mut">Facturas que se repetem. O programa <b>nunca emite sozinho</b>: quando chega a data, a avença aparece aqui como «A emitir» e uma pessoa confirma.</p>
+  ${due&&!ro?`<div class="row"><button class="p" onclick="subRun()">Emitir as ${due} avença(s) a emitir</button></div>`:''}<div class="err" id="msg"></div>
+  ${L.length?`<table class="st"><tr><th>Avença</th><th>Cliente</th><th>Periodicidade</th><th>Próxima emissão</th><th>Linhas</th><th>Estado</th><th></th></tr>${L.map(x=>`<tr><td>${esc(x.title)}</td><td>${esc(x.customer_name)}</td><td>${PER[x.every_months]||x.every_months}</td><td>${x.next_date}${x.end_date?`<br><small>até ${x.end_date}</small>`:''}</td><td>${x.items.map(i=>`${Number(i.quantity)} × ${esc(i.description)}`).join('<br>')}</td><td>${!x.active?'<span class="pill mut">Inactiva</span>':x.due?'<span class="pill amber">A emitir</span>':'<span class="pill ok">Activa</span>'}</td><td>${ro?'':`${x.due?`<button class="p" onclick="subRun([${x.id}])">Emitir</button> `:''}<button onclick="subActive(${x.id},${!x.active})">${x.active?'Desactivar':'Activar'}</button>`}${x.last_document_id?` <button onclick="go('ver',${x.last_document_id})">Última factura</button>`:''}</td></tr>`).join('')}</table>`:'<p class="mut">Ainda não há avenças.</p>'}</div>
+  ${ro?'':`<div class="card"><h2>Nova avença</h2><div class="grid">
+  <label>Cliente<select id="sb_c">${cache.customers.map(c=>`<option value="${c.id}">${esc(c.name)}</option>`).join('')}</select></label>
+  ${field('sb_t','Nome da avença (ex.: Avença mensal de contabilidade)')}
+  <label>Periodicidade<select id="sb_m"><option value="1">Mensal</option><option value="2">Bimestral</option><option value="3">Trimestral</option><option value="6">Semestral</option><option value="12">Anual</option></select></label>
+  <label>Dia do mês (1 a 28)<input id="sb_d" type="number" min="1" max="28" value="1"></label>
+  <label>Primeira emissão<input id="sb_s" type="date" value="${new Date().toISOString().slice(0,10)}"></label>
+  <label>Última emissão (opcional)<input id="sb_e" type="date"></label>
+  <label>Condições de pagamento<select id="sb_p"><option value="">Não indicar</option><option value="0">Pronto pagamento</option><option value="15">15 dias</option><option value="30" selected>30 dias</option><option value="60">60 dias</option></select></label>
+  ${field('sb_n','Observações (impressas na factura)')}</div>
+  <h3>Linhas</h3><div id="sb_lines"></div><div class="row"><button onclick="subLines.push({});subDraw()">+ Linha</button><button class="p" onclick="subAdd()">Criar avença</button></div>
+  <p class="mut">Uma avença não se edita: para mudar linhas ou preços, desactive-a e crie outra. Se deixar o preço em branco, usa o preço do produto no dia da emissão.</p></div>`}`;
+  if(!ro){subLines=[{}];subDraw()}
+}
+function subDraw(){$('sb_lines').innerHTML=subLines.map((l,i)=>`<div class="grid"><label>Produto ou serviço<select onchange="subLines[${i}].product_id=Number(this.value)"><option value="">Escolha…</option>${cache.products.map(p=>`<option value="${p.id}" ${l.product_id==p.id?'selected':''}>${esc(p.code)} · ${esc(p.description)}</option>`).join('')}</select></label>
+  <label>Quantidade<input type="number" step="any" value="${l.quantity||1}" onchange="subLines[${i}].quantity=this.value"></label>
+  <label>Preço (opcional)<input type="number" step="any" value="${l.unit_price||''}" onchange="subLines[${i}].unit_price=this.value||null"></label></div>`).join('')}
+async function subAdd(){try{const items=subLines.filter(l=>l.product_id).map(l=>({product_id:l.product_id,quantity:l.quantity||'1',unit_price:l.unit_price||null}));
+  await api('/api/subscriptions',{method:'POST',body:{customer_id:Number($('sb_c').value),title:$('sb_t').value,items,every_months:Number($('sb_m').value),day_of_month:Number($('sb_d').value),start_date:$('sb_s').value||null,end_date:$('sb_e').value||null,payment_days:$('sb_p').value===''?null:Number($('sb_p').value),notes:$('sb_n').value||null}});go('avencas')}catch(e){fail(e)}}
+async function subActive(id,a){try{await api(`/api/subscriptions/${id}/active?active=${a}`,{method:'POST'});go('avencas')}catch(e){fail(e)}}
+async function subRun(ids){const btn=clicked();if(!await ask('Emitir avenças',ids?'Emitir esta factura agora?':'Emitir agora as facturas de todas as avenças a emitir?','Emitir agora'))return;
+  const rel=lock(btn,'A emitir…');if(!rel)return;
+  try{const r=await api('/api/subscriptions/run',{method:'POST',body:{ids:ids||null}});const bad=r.results.filter(x=>!x.ok);
+  if(bad.length)alert('Algumas não foram emitidas:\n'+bad.map(b=>b.title+': '+b.error).join('\n'));go('avencas')}catch(e){fail(e)}finally{rel()}}
+async function vStatement(cid){
+  const y=new Date().getFullYear(),today=new Date().toISOString().slice(0,10);
+  const cl=cache.customers;cid=cid||(window.__stc||(cl[0]&&cl[0].id));window.__stc=cid;
+  const q=()=>`start=${$('st_s').value}&end=${$('st_e').value}`;
+  $('app').innerHTML=`<div class="card"><h2>Conta corrente de cliente</h2><div class="grid">
+  <label>Cliente<select id="st_c">${cl.map(c=>`<option value="${c.id}" ${c.id==cid?'selected':''}>${esc(c.name)}</option>`).join('')}</select></label>
+  <label>De<input id="st_s" type="date" value="${y}-01-01"></label><label>Até<input id="st_e" type="date" value="${today}"></label></div>
+  <div class="row"><button class="p" onclick="stGo()">Ver</button><button onclick="stPdf()">PDF</button></div><div class="err" id="msg"></div><div id="st_res"></div></div>`;
+  window.stGo=async()=>{try{window.__stc=$('st_c').value;const r=await api(`/api/customers/${$('st_c').value}/statement?${q()}`);
+    $('st_res').innerHTML=`<table><tr><th>Data</th><th>Documento</th><th>Vencimento</th><th class="n">Débito</th><th class="n">Crédito</th><th class="n">Saldo</th></tr>
+    <tr><td></td><td><b>Saldo anterior</b></td><td></td><td></td><td></td><td class="n">${kz(r.opening)}</td></tr>
+    ${r.lines.map(l=>`<tr><td>${l.date}</td><td><a href="#" onclick="go('ver',${l.document_id});return false">${esc(l.document_no)}</a>${l.reference?` <small>(ref. ${esc(l.reference)})</small>`:''}</td><td>${l.due_date||''}</td><td class="n">${Number(l.debit)?kz(l.debit):''}</td><td class="n">${Number(l.credit)?kz(l.credit):''}</td><td class="n">${kz(l.balance)}</td></tr>`).join('')}
+    <tr><th colspan="3">Totais</th><th class="n">${kz(r.total_debit)}</th><th class="n">${kz(r.total_credit)}</th><th class="n">${kz(r.closing)}</th></tr></table>
+    <p><b>Saldo em dívida: ${kz(r.closing)}</b></p>`}catch(e){fail(e)}};
+  window.stPdf=()=>download(`/api/customers/${$('st_c').value}/statement/pdf?${q()}`,'conta-corrente.pdf');
+  if(cid)stGo();
+}
+async function vBanks(){
+  const b=await api('/api/banks'),adm=me.role==='admin';
+  $('app').innerHTML=`<div class="card"><h2>Dados bancários</h2><p class="mut">Aparecem impressos em todas as facturas e outros documentos A4 (coordenadas bancárias).</p>
+  ${b.length?`<table><tr><th>Banco</th><th>N.º de conta</th><th>IBAN</th><th>Estado</th><th></th></tr>${b.map(x=>`<tr><td>${esc(x.bank)}</td><td>${esc(x.account_no||'')}</td><td>${esc(x.iban||'')}</td><td>${x.active?'<span class="pill ok">Activa</span>':'<span class="pill mut">Inactiva</span>'}</td><td>${adm?`<button onclick="bankActive(${x.id},${!x.active})">${x.active?'Desactivar':'Activar'}</button>`:''}</td></tr>`).join('')}</table>`:'<p class="mut">Ainda não há contas bancárias.</p>'}</div>
+  ${adm?`<div class="card"><h2>Nova conta</h2><div class="grid">${field('bk_bank','Banco')}${field('bk_acc','N.º de conta')}${field('bk_iban','IBAN')}</div><div class="row"><button class="p" onclick="bankAdd()">Adicionar</button></div><div class="err" id="msg"></div></div>`:''}`;
+}
+async function bankAdd(){try{await api('/api/banks',{method:'POST',body:{bank:$('bk_bank').value,account_no:$('bk_acc').value,iban:$('bk_iban').value}});go('bancos')}catch(e){fail(e)}}
+async function bankActive(id,a){try{await api(`/api/banks/${id}/active?active=${a}`,{method:'POST'});go('bancos')}catch(e){fail(e)}}
+async function vCompanyData(){
+  const c=await api('/api/company');logoNew=undefined;
+  $('app').innerHTML=`<div class="card"><h2>Dados da empresa</h2><p class="mut">Aparecem nos documentos impressos e no SAF-T. O NIF (${esc(c.tax_registration_number||'')}) não se altera aqui.</p><div class="grid">${field('e_name','Nome','text',c.name)}${geoFields('e',c)}${field('e_addr','Rua / nº / referência','text',c.address||'')}${field('e_post','Código postal','text',c.postal_code||'')}${field('e_foot','Rodapé dos documentos (IBAN, dados bancários)','text',c.footer_note||'')}${field('e_phone','Telefone','text',c.phone||'')}${field('e_mail','E-mail','email',c.email||'')}</div></div>
+  <div class="card"><h2>Aspecto dos documentos</h2><div class="grid"><label>Logótipo (PNG ou JPEG; é reduzido automaticamente)<input id="e_logo" type="file" accept="image/png,image/jpeg" onchange="pickLogo(this)"></label>
+  <label>Cor dos títulos<input id="e_color" type="color" value="${esc(c.brand_color||'#111111')}" style="height:38px"></label></div>
+  <div id="e_prev" style="margin:10px 0">${c.logo?`<img src="${esc(c.logo)}" alt="" style="max-height:64px;max-width:220px">`:'<span class="mut">Sem logótipo.</span>'}</div>
+  <div class="row" style="margin-top:0"><button onclick="logoNew='';$('e_prev').innerHTML='<span class=mut>Será removido ao guardar.</span>'">Remover logótipo</button></div></div>
+  <div class="card"><h2>Regime de IVA</h2><div class="grid">${regimeSel('e_regime',c.vat_regime)}</div><p class="mut">A mudança vale só para os documentos novos; os já emitidos ficam como estão. O regime de uma empresa decorre do volume de negócios do ano anterior e é enquadrado pela AGT.</p></div>
+  <div class="card"><h2>Stock</h2><label style="display:flex;gap:8px;align-items:center"><input type="checkbox" id="e_neg" style="width:auto" ${c.allow_negative_stock?'checked':''}> Permitir vender produtos sem stock suficiente (o stock fica negativo e aparece um aviso)</label></div>
+  <div class="row"><button class="p" onclick="saveCompany()">Guardar</button></div><div class="err" id="msg"></div>`;
+  geoInit('e',c);
+}
+function pickLogo(inp){
+  const f=inp.files[0];if(!f)return;
+  if(!['image/png','image/jpeg'].includes(f.type))return fail(perr('O ficheiro «'+f.name+'» não é PNG nem JPEG. Abra a imagem num editor, guarde-a como PNG ou JPEG e escolha-a outra vez.'));
+  const show=u=>{logoNew=u;$('e_prev').innerHTML=`<img src="${u}" alt="" style="max-height:64px;max-width:220px">`;$('msg').textContent=''};
+  const url=URL.createObjectURL(f),img=new Image();
+  img.onerror=()=>{URL.revokeObjectURL(url);fail(perr('Não foi possível abrir a imagem «'+f.name+'». O ficheiro pode estar danificado; guarde-a de novo noutro programa e tente outra vez.'))};
+  img.onload=()=>{
+    URL.revokeObjectURL(url);
+    // o logótipo é pequeno: reduz para caber em 600×240 px e fica abaixo de 190 KB (o servidor aceita até 200 KB)
+    const k=Math.min(1,600/img.width,240/img.height),w=Math.max(1,Math.round(img.width*k)),h=Math.max(1,Math.round(img.height*k));
+    const c=document.createElement('canvas');c.width=w;c.height=h;const g=c.getContext('2d');
+    const raw=u=>Math.floor((u.length-u.indexOf(',')-1)*3/4);
+    if(f.type==='image/png'){g.drawImage(img,0,0,w,h);const u=c.toDataURL('image/png');if(raw(u)<=190000)return show(u)}
+    g.fillStyle='#fff';g.fillRect(0,0,w,h);g.drawImage(img,0,0,w,h);   // JPEG não tem transparência: fundo branco
+    for(const q of [.92,.8,.65,.5]){const u=c.toDataURL('image/jpeg',q);if(raw(u)<=190000)return show(u)}
+    fail(perr('A imagem «'+f.name+'» continua demasiado pesada mesmo depois de reduzida. Provavelmente é uma página inteira e não um logótipo: recorte só o logótipo e tente outra vez.'));
+  };
+  img.src=url;
+}
+async function saveCompany(){
+  const b={name:$('e_name').value,address:$('e_addr').value,...geoVals('e',true),postal_code:$('e_post').value,footer_note:$('e_foot').value,phone:$('e_phone').value,email:$('e_mail').value,brand_color:$('e_color').value==='#111111'?'':$('e_color').value,allow_negative_stock:$('e_neg').checked};
+  if(logoNew!==undefined)b.logo=logoNew;
+  const reg=$('e_regime').value;
+  if(reg!==(me.vat_regime||'GERAL')){
+    if(!await ask('Mudar o regime de IVA','A empresa passa de «'+regName(me.vat_regime)+'» para «'+regName(reg)+'». Os documentos novos seguem o regime escolhido e os já emitidos não mudam. Confirme que o enquadramento foi comunicado ou alterado junto da AGT.','Mudar para '+regName(reg).toLowerCase()))return;
+    b.vat_regime=reg;
+  }
+  try{await api('/api/company',{method:'PUT',body:b});me=await api('/api/me');$('who').textContent=whoText();toast('Dados da empresa guardados.');go('empresa')}catch(e){fail(e)}
+}
+
+/* ---------- ajuda ---------- */
+function vHelp(){
+  $('app').innerHTML=`<div class="card"><h2>Guia rápido</h2><ol><li><b>Dados da empresa</b>: complete a morada, o código postal e o e-mail.</li><li><b>Séries</b>: crie uma série por tipo de documento (FT, FR, NC, RC...) para o ano.</li><li><b>Produtos e clientes</b>: crie-os um a um ou importe de Excel (menu Importar).</li><li><b>Vender</b>: balcão na <i>Caixa</i>; facturas e orçamentos em <i>Novo documento</i>.</li><li><b>No fim do mês</b>: <i>Fecho do mês</i> mostra tudo para o contabilista e o SAF-T está em <i>AGT e contingência</i>.</li></ol></div>
+  <div class="card"><h2>O que significa cada estado</h2><table><tr><td><span class="pill amber">Por comunicar</span></td><td>Emitido, ainda não enviado à AGT. Tem de seguir em 24 horas.</td></tr><tr><td><span class="pill ok">Validado</span></td><td>A AGT aceitou o documento.</td></tr><tr><td><span class="pill bad">Rejeitado pela AGT</span></td><td>Tem erros: veja o motivo em AGT e contingência e corrija com nota de crédito.</td></tr><tr><td><span class="pill amber">Validado com penalização</span></td><td>Aceite, mas enviado depois das 24 horas.</td></tr><tr><td><span class="pill mut">Sem valor fiscal</span></td><td>Orçamento, proforma ou guia: não vai para a AGT.</td></tr><tr><td><span class="pill bad">Anulado</span></td><td>Anulado no programa (só se a factura não foi entregue ao cliente).</td></tr></table></div>
+  <div class="card"><h2>Perfis</h2><table><tr><td><b>Administrador</b></td><td>Tudo, incluindo séries, utilizadores, AGT e cópias.</td></tr><tr><td><b>Operador</b></td><td>Emite documentos, recibos, clientes, produtos, stock e relatórios.</td></tr><tr><td><b>Caixa</b></td><td>Só vende (factura/recibo), cria clientes e gere a sua caixa.</td></tr><tr><td><b>Contabilista</b></td><td>Só consulta: documentos, fecho do mês, relatórios e stock.</td></tr></table></div>
+  <div class="card"><h2>Atalhos</h2><p><kbd>Alt</kbd>+<kbd>I</kbd> Início · <kbd>Alt</kbd>+<kbd>C</kbd> Caixa · <kbd>Alt</kbd>+<kbd>N</kbd> Novo documento · <kbd>Alt</kbd>+<kbd>D</kbd> Documentos · <kbd>Alt</kbd>+<kbd>K</kbd> Clientes · <kbd>Alt</kbd>+<kbd>P</kbd> Produtos · <kbd>/</kbd> ir para a pesquisa · No novo documento: <kbd>Ctrl</kbd>+<kbd>S</kbd> guarda o rascunho, <kbd>Ctrl</kbd>+<kbd>Enter</kbd> emite, <kbd>Enter</kbd> na quantidade adiciona a linha e <kbd>Esc</kbd> fecha qualquer janela. Clique no título de uma coluna para ordenar a lista. Na Caixa, um leitor de códigos de barras funciona como teclado: leia o código e o produto entra no carrinho.</p></div>
+  <div class="card"><h2>Cópias de segurança e sem internet</h2><p>O programa funciona sem internet. Os documentos ficam por comunicar e seguem sozinhos quando a ligação voltar. Faça cópias de segurança e guarde-as fora do computador. Se a AGT estiver indisponível, active a <i>contingência</i> em AGT e contingência.</p></div>`;
+}
+
+/* ---------- fornecedores e compras ---------- */
+async function vSuppliers(){
+  const l=await api('/api/suppliers');
+  $('app').innerHTML=`${canEdit()?`<div class="card"><h2>Novo fornecedor</h2><div class="grid">${field('f_name','Nome')}${field('f_nif','NIF')}${field('f_addr','Endereço')}${field('f_phone','Telefone')}${field('f_mail','E-mail')}</div>
+  <div class="row"><button class="p" onclick="addSupplier()">Guardar</button></div><div class="err" id="msg"></div></div>`:''}
+  <div class="card"><h2>Fornecedores</h2>${l.length?`<table class="st"><tr><th>Nome</th><th>NIF</th><th>Telefone</th><th>E-mail</th><th></th></tr>${l.map(f=>`<tr><td>${esc(f.name)}</td><td>${esc(f.tax_id||'')}</td><td>${esc(f.phone||'')}</td><td>${esc(f.email||'')}</td><td>${canEdit()?`<button onclick="toggleSupplier(${f.id},${f.active?0:1})">${f.active?'Desactivar':'Reactivar'}</button>`:''}</td></tr>`).join('')}</table>`:'<p class="mut">Ainda não há fornecedores.</p>'}</div>`;
+}
+async function addSupplier(){
+  if(!vcheck(['f_nif','f_mail','f_phone']))return;
+  try{await api('/api/suppliers',{method:'POST',body:{name:$('f_name').value,tax_id:$('f_nif').value,address:$('f_addr').value,phone:$('f_phone').value,email:$('f_mail').value}});go('fornecedores')}catch(e){fail(e)}
+}
+async function toggleSupplier(id,a){try{await api('/api/suppliers/'+id,{method:'PUT',body:{active:!!a}});go('fornecedores')}catch(e){fail(e)}}
+let pLines=[];
+async function vPurchases(){
+  const [sup,list]=await Promise.all([api('/api/suppliers'),api('/api/purchases')]);
+  const prods=cache.products.filter(p=>p.kind==='P'&&p.active!==false);
+  pLines=[];
+  $('app').innerHTML=`${canEdit()?`<div class="card"><h2>Nova compra</h2><p class="mut">Dá entrada no stock dos produtos com controlo de stock e guarda o último custo (usado na margem). É um registo interno: não é um documento de venda e não vai para a AGT.</p>
+  ${sup.filter(f=>f.active).length?`<div class="grid"><label>Fornecedor<select id="p_sup">${sup.filter(f=>f.active).map(f=>`<option value="${f.id}">${esc(f.name)}</option>`).join('')}</select></label>${field('p_ref','Nº da factura do fornecedor')}${field('p_date','Data','date',new Date().toISOString().slice(0,10))}${field('p_note','Nota')}</div>
+  <div class="grid"><label>Produto<select id="p_prod">${prods.map(p=>`<option value="${p.id}">${esc(p.description)}</option>`).join('')}</select></label>${field('p_qty','Quantidade','number','1')}${field('p_cost','Custo unitário (Kz)','number','0')}</div>
+  <div class="row"><button onclick="pAdd()">Adicionar linha</button></div><div id="p_lines"></div>
+  <div class="row"><button class="p" onclick="pSave()">Registar compra</button></div>`:'<p class="mut">Crie primeiro um fornecedor (menu Fornecedores).</p>'}<div class="err" id="msg"></div></div>`:''}
+  <div class="card"><h2>Compras registadas</h2>${list.length?`<table class="st"><tr><th>Nº</th><th>Data</th><th>Fornecedor</th><th>Doc. fornecedor</th><th class="n">Total</th><th></th></tr>${list.map(x=>`<tr><td>#${x.id}</td><td>${esc(x.purchase_date)}</td><td>${esc(x.supplier_name)}</td><td>${esc(x.supplier_ref||'')}</td><td class="n">${kz(x.total)}</td><td><button onclick="go('compra',${x.id})">Ver</button></td></tr>`).join('')}</table>`:'<p class="mut">Ainda não há compras.</p>'}</div>`;
+  pDraw();
+}
+function pDraw(){
+  const el=$('p_lines');if(!el)return;
+  el.innerHTML=pLines.length?`<table><tr><th>Produto</th><th class="n">Qtd.</th><th class="n">Custo unit.</th><th class="n">Total</th><th></th></tr>${pLines.map((l,i)=>`<tr><td>${esc(l.name)}</td><td class="n">${l.quantity}</td><td class="n">${kz(l.unit_cost)}</td><td class="n">${kz(l.quantity*l.unit_cost)}</td><td><button onclick="pLines.splice(${i},1);pDraw()">×</button></td></tr>`).join('')}<tr><td colspan="3"><b>Total</b></td><td class="n"><b>${kz(pLines.reduce((a,l)=>a+l.quantity*l.unit_cost,0))}</b></td><td></td></tr></table>`:'';
+}
+function pAdd(){
+  const q=Number($('p_qty').value),c=Number($('p_cost').value),sel=$('p_prod');
+  if(!sel.value||!(q>0)||c<0||isNaN(c))return fail(perr('Indique a quantidade (maior que zero) e o custo.'));
+  pLines.push({product_id:Number(sel.value),name:sel.options[sel.selectedIndex].text,quantity:q,unit_cost:c});pDraw();$('msg').textContent='';
+}
+async function pSave(){
+  try{const r=await api('/api/purchases',{method:'POST',body:{supplier_id:Number($('p_sup').value),supplier_ref:$('p_ref').value,purchase_date:$('p_date').value,note:$('p_note').value,
+    items:pLines.map(l=>({product_id:l.product_id,quantity:String(l.quantity),unit_cost:String(l.unit_cost)}))}});pLines=[];go('compra',r.id)}catch(e){fail(e)}
+}
+async function vPurchase(id){
+  const {purchase:p,lines}=await api('/api/purchases/'+id);
+  $('app').innerHTML=`<div class="card"><h2>Compra #${p.id}</h2><p class="mut">${esc(p.supplier_name)} · ${esc(p.purchase_date)}${p.supplier_ref?' · doc. '+esc(p.supplier_ref):''}${p.note?' · '+esc(p.note):''}</p>
+  <table><tr><th>Código</th><th>Produto</th><th class="n">Qtd.</th><th class="n">Custo unit.</th><th class="n">Total</th></tr>${lines.map(l=>`<tr><td>${esc(l.code)}</td><td>${esc(l.description)}</td><td class="n">${Number(l.quantity)}</td><td class="n">${kz(l.unit_cost)}</td><td class="n">${kz(l.quantity*l.unit_cost)}</td></tr>`).join('')}<tr><td colspan="4"><b>Total</b></td><td class="n"><b>${kz(p.total)}</b></td></tr></table>
+  <div class="row"><button onclick="go('compras')">Voltar</button></div></div>`;
+}
+
+const REPORTS={'vendas-dia':['Vendas por dia',[['date','Dia'],['documents','Docs','n'],['net','Sem IVA','k'],['tax','IVA','k'],['gross','Total','k']]],
+ 'vendas-produto':['Vendas por produto',[['code','Código'],['description','Descrição'],['quantity','Qtd.','n'],['net','Sem IVA','k'],['tax','IVA','k'],['gross','Total','k']]],
+ 'vendas-cliente':['Vendas por cliente',[['name','Cliente'],['tax_id','NIF'],['documents','Docs','n'],['net','Sem IVA','k'],['tax','IVA','k'],['gross','Total','k']]],
+ 'margem':['Margem por produto (último custo de compra)',[['code','Código'],['description','Descrição'],['quantity','Qtd.','n'],['net','Vendas s/ IVA','k'],['unit_cost','Custo unit.','k'],['cost','Custo total','k'],['margin','Margem','k'],['margin_pct','Margem %','n']]],
+ 'retencoes':['Mapa de retenções na fonte',[['date','Data'],['document_no','Documento'],['customer','Cliente'],['tax_id','NIF'],['rate','Taxa %','n'],['base','Base','k'],['withholding','Retenção','k']]],
+ 'vendas-categoria':['Vendas por categoria e marca',[['category','Categoria'],['brand','Marca'],['quantity','Qtd.','n'],['net','Sem IVA','k'],['tax','IVA','k'],['gross','Total','k']]],
+ 'iva':['Resumo do IVA',[['rate','Taxa %','n'],['base','Base','k'],['tax','IVA','k']]],
+ 'a-receber':['Por receber (antiguidade)',[['customer','Cliente'],['0-30','0-30 dias','k'],['31-60','31-60','k'],['61-90','61-90','k'],['>90','>90','k'],['overdue','Vencido (data passou)','k'],['total','Total','k']]]};
+let repName='vendas-dia',repA='',repB='';
+async function vReports(){
+  const t=new Date().toISOString().slice(0,10);if(!repA){repA=t.slice(0,8)+'01';repB=t}
+  $('app').innerHTML=`<div class="card"><h2>Relatórios</h2><div class="grid"><label>Relatório<select id="r_name" onchange="repName=this.value;vReports()">${Object.entries(REPORTS).map(([k,v])=>`<option value="${k}" ${k===repName?'selected':''}>${v[0]}</option>`).join('')}</select></label>
+  ${repName==='a-receber'?'':`${field('r_a','De','date',repA)}${field('r_b','Até','date',repB)}`}</div>
+  <div class="row"><button class="p" onclick="repGo()">Ver</button><button onclick="repCsv()">Descarregar CSV (Excel)</button><button onclick="repExtract()">Extracto de vendas (PDF)</button></div><div id="rep"></div><div class="err" id="msg"></div></div>`;
+  repGo();
+}
+function repQ(f){if(repName==='a-receber')return'';repA=$('r_a').value;repB=$('r_b').value;return`?start=${repA}&end=${repB}&format=${f}`}
+function repExtract(){repA=$('r_a')?$('r_a').value:repA;repB=$('r_b')?$('r_b').value:repB;download(`/api/reports/extracto/pdf?start=${repA}&end=${repB}`,`extracto-${repA}_${repB}.pdf`)}
+async function repGo(){
+  try{const rows=await api(`/api/reports/${repName}${repQ('json')}`);const cols=REPORTS[repName][1];
+    $('rep').innerHTML=rows.length?`<table><tr>${cols.map(c=>`<th class="${c[2]?'n':''}">${c[1]}</th>`).join('')}</tr>${rows.map(r=>`<tr>${cols.map(c=>`<td class="${c[2]?'n':''}">${c[2]==='k'?kz(r[c[0]]):esc(r[c[0]])}</td>`).join('')}</tr>`).join('')}</table>
+    <p class="mut">Documentos anulados, recibos e documentos sem valor fiscal não entram. As notas de crédito subtraem.</p>`:'<p class="mut">Sem dados neste período.</p>'}catch(e){fail(e)}
+}
+function repCsv(){download(`/api/reports/${repName}${repQ('csv')||'?format=csv'}`,repName+'.csv')}
+async function vPanel(){
+  const r=await api('/api/panel');
+  $('app').innerHTML=`<div class="card"><h2>Painel de empresas</h2><table class="st"><tr><th>Empresa</th><th>NIF</th><th class="n">Docs</th><th>Último</th><th class="n">Por enviar</th><th class="n">&gt;24 h</th><th class="n">Dias sem AGT</th><th>Estado</th></tr>
+  ${r.map(c=>`<tr><td>${esc(c.name)}</td><td>${esc(c.nif)}</td><td class="n">${c.documents}</td><td>${esc(c.last_document||'-')}</td><td class="n">${c.pending_documents}</td><td class="n">${c.pending_over_24h}</td><td class="n">${c.days_without_agt}</td><td>${c.blocked?'<b class="err">BLOQUEADA</b>':c.in_contingency?'Contingência':(c.pending_over_24h>0||c.days_without_agt>45)?'<b class="err">Atenção</b>':'OK'}</td></tr>`).join('')}</table></div>`;
+}
+
+let clY=0,clM=0;
+async function vClosing(){
+  const t=new Date();if(!clY){clY=t.getFullYear();clM=t.getMonth()+1}
+  const c=await api(`/api/closing?year=${clY}&month=${clM}`);
+  const MN=['Janeiro','Fevereiro','Março','Abril','Maio','Junho','Julho','Agosto','Setembro','Outubro','Novembro','Dezembro'];
+  const T=(r)=>`<tr><td>${r[0]}</td><td class="n">${r[1]}</td><td class="n">${kz(r[2])}</td><td class="n">${kz(r[3])}</td><td class="n">${kz(r[4])}</td></tr>`;
+  $('app').innerHTML=`<div class="card"><h2>Fecho do mês</h2><div class="grid"><label>Mês<select id="f_m" onchange="clM=Number(this.value);vClosing()">${MN.map((n,i)=>`<option value="${i+1}" ${i+1===clM?'selected':''}>${n}</option>`).join('')}</select></label>${field('f_y','Ano','number',clY)}</div>
+  <div class="row"><button onclick="clY=Number($('f_y').value);vClosing()">Ver</button><button class="p" onclick="download('/api/closing/csv?year='+clY+'&month='+clM,'fecho-'+clY+'-'+String(clM).padStart(2,'0')+'.csv')">Descarregar para Excel</button><button onclick="window.print()">Imprimir</button></div></div>
+  ${c.alerts.length?c.alerts.map(a=>`<div class="warn">${esc(a)}</div>`).join(''):'<div class="card">Sem alertas: tudo comunicado e numeração completa.</div>'}
+  <div class="card"><h2>Resumo de vendas</h2><table><tr><th></th><th class="n">Docs</th><th class="n">Sem IVA</th><th class="n">IVA</th><th class="n">Total</th></tr>
+  ${T(['Vendas (FT, FR, FA, FG, ND)',c.sales.documents,c.sales.net,c.sales.tax,c.sales.gross])}${T(['Notas de crédito',c.credit_notes.documents,c.credit_notes.net,c.credit_notes.tax,c.credit_notes.gross])}
+  <tr><td><b>Vendas líquidas</b></td><td></td><td class="n"><b>${kz(c.net_result.net)}</b></td><td class="n"><b>${kz(c.net_result.tax)}</b></td><td class="n"><b>${kz(c.net_result.gross)}</b></td></tr></table>
+  ${Number(c.withholding)>0?`<p class="mut">Retenção na fonte nos documentos do mês: ${kz(c.withholding)}</p>`:''}</div>
+  <div class="card"><h2>IVA por taxa</h2>${c.vat.length?`<table><tr><th>Imposto</th><th class="n">Taxa %</th><th>Isenção</th><th class="n">Base</th><th class="n">IVA</th></tr>${c.vat.map(r=>`<tr><td>${esc(r.tax_type)}</td><td class="n">${r.rate}</td><td>${esc(r.exemption)}</td><td class="n">${kz(r.base)}</td><td class="n">${kz(r.tax)}</td></tr>`).join('')}</table>`:'<p class="mut">Sem movimento.</p>'}</div>
+  <div class="card"><h2>Documentos por tipo</h2>${c.by_type.length?`<table><tr><th>Tipo</th><th class="n">Emitidos</th><th class="n">Anulados</th><th class="n">Total</th></tr>${c.by_type.map(r=>`<tr><td>${r.type}</td><td class="n">${r.issued}</td><td class="n">${r.annulled}</td><td class="n">${kz(r.gross)}</td></tr>`).join('')}</table>`:'<p class="mut">Sem documentos.</p>'}</div>
+  <div class="card"><h2>Cobrado no mês</h2>${c.collected.length?`<table><tr><th>Forma</th><th class="n">Valor</th></tr>${c.collected.map(r=>`<tr><td>${esc(PAYN[r.method]||r.method)}</td><td class="n">${kz(r.amount)}</td></tr>`).join('')}</table>`:'<p class="mut">Sem cobranças.</p>'}</div>
+  ${c.annulled.length?`<div class="card"><h2>Anulados</h2><table>${c.annulled.map(r=>`<tr><td>${esc(r.document_no)}</td><td>${esc(r.reason)}</td><td class="n">${kz(r.gross)}</td></tr>`).join('')}</table></div>`:''}
+  <div class="card"><h2>Por receber (situação de hoje)</h2>${c.receivables.length?`<table><tr><th>Cliente</th><th class="n">Total</th></tr>${c.receivables.map(r=>`<tr><td>${esc(r.customer)}</td><td class="n">${kz(r.total)}</td></tr>`).join('')}</table>`:'<p class="mut">Nada em aberto.</p>'}</div>`;
+}
+let impKind='clientes';
+function vImport(){
+  $('app').innerHTML=`<div class="card"><h2>Importar do Excel ou CSV</h2><p class="mut">Descarregue o modelo, preencha e carregue. As linhas com erro são indicadas e as restantes são importadas.</p>
+  <div class="grid"><label>O que importar<select id="i_kind" onchange="impKind=this.value"><option value="clientes" ${impKind==='clientes'?'selected':''}>Clientes</option><option value="produtos" ${impKind==='produtos'?'selected':''}>Produtos e serviços</option></select></label>
+  <label>Ficheiro (.xlsx ou .csv)<input id="i_file" type="file" accept=".xlsx,.csv"></label></div>
+  <div class="row"><button class="p" onclick="doImport()">Importar</button><button onclick="download('/api/import/template/'+$('i_kind').value,'modelo-'+$('i_kind').value+'.csv')">Descarregar modelo</button></div><div id="imp_out"></div><div class="err" id="msg"></div></div>`;
+}
+async function doImport(){
+  const f=$('i_file').files[0];if(!f)return fail(perr('Escolha um ficheiro.'));
+  try{const buf=new Uint8Array(await f.arrayBuffer());let b='';for(let i=0;i<buf.length;i+=8192)b+=String.fromCharCode.apply(null,buf.subarray(i,i+8192));
+    const r=await api('/api/import/'+$('i_kind').value,{method:'POST',body:{filename:f.name,content_b64:btoa(b)}});
+    $('imp_out').innerHTML=`<p><b>${r.imported}</b> importado(s).</p>${r.errors.length?`<table><tr><th>Linha</th><th>Problema</th></tr>${r.errors.map(e=>`<tr><td>${e.row}</td><td>${esc(e.error)}</td></tr>`).join('')}</table>`:''}`}catch(e){fail(e)}
+}
+start().catch(e=>{$('app').innerHTML=`<div class="card err">${esc(e.message)}</div>`});
+</script>
+</body>
+</html>
