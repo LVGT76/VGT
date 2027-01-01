@@ -9,6 +9,8 @@ from sqlalchemy import text
 
 from facturacao import db, launcher
 from facturacao.app import create_app
+from pathlib import Path
+
 from facturacao.service import Config
 
 
@@ -16,7 +18,7 @@ def test_pasta_de_dados_por_sistema(tmp_path):
     assert launcher.data_dir({"FACT_DATA_DIR": str(tmp_path)}, "linux") == tmp_path
     assert str(launcher.data_dir({"LOCALAPPDATA": r"C:\U\L"}, "win32")).endswith("Facturacao")
     assert "Application Support" in str(launcher.data_dir({}, "darwin"))
-    assert str(launcher.data_dir({"XDG_DATA_HOME": "/x"}, "linux")) == "/x/facturacao"
+    assert launcher.data_dir({"XDG_DATA_HOME": "/x"}, "linux") == Path("/x") / "facturacao"     # Path: no Windows a barra é outra
 
 
 def test_segredo_criado_uma_vez(tmp_path):
